@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>Real-Time Gameplay Agents · Modeling latency in SFT and RL</title>
+<meta content="Watch agents play in real time, trace their decisions, and explore how browser latency shapes imitation learning and multi-game PPO." name="description"/>
+<meta content="#254eff" name="theme-color"/>
+<link href="./en/" hreflang="en" rel="alternate"/>
+<link href="./zh/" hreflang="zh-CN" rel="alternate"/>
+<link href="./" hreflang="x-default" rel="alternate"/>
+<link href="./assets/mark.svg" rel="icon" type="image/svg+xml"/>
+<link href="./style.css" rel="stylesheet"/>
+<script defer="" src="./data/records.js"></script>
+<script defer="" src="./reader.js"></script></head>
+<body>
+<svg height="0" style="position:absolute" width="0"><symbol id="mark" viewbox="0 0 58 40"><path d="M0 4h21v6h7v6h7v8h-7v6h-7v6H0l16-16zM27 4h14v6h7v6h7v8h-7v6h-7v6H27l16-16z" fill="currentColor"></path></symbol></svg>
+<header><div class="shell top"><a class="logo" href="#home"><svg><use href="#mark"></use></svg>Real-Time Gameplay Agents</a>
+<nav><a href="#replay">Gameplay</a><a href="#pipeline">Data</a><a href="#native">Native timing</a><a href="#sim">Simulation</a><a href="#test">Latency</a><a href="#training">Training</a><a href="#results">Evaluation</a></nav>
+<a href="./zh/" hreflang="zh-CN" id="language" lang="zh-CN">中文</a></div><div id="read"></div></header>
+<main id="home">
+<section id="hero">
+<video hidden="" id="montage" loop="" muted="" playsinline=""></video><canvas aria-hidden="true" id="wall"></canvas>
+<div class="ticket"><div class="eyebrow"><b></b> STREAMING OBSERVATIONS　/　REAL-TIME CONTROL</div>
+<h1>Real-Time <em>Gameplay Agents</em></h1>
+<h2>Modeling latency in SFT and RL</h2>
+<p>The game keeps moving between the frame an agent sees and the action it takes. <br/> We measure that delay in the browser and reproduce it during parallel training.</p>
+<div class="cta"><a class="primary" href="#replay"><i class="tri"></i> Watch gameplay</a><a class="secondary" href="#sim">Explore timing <span>↓</span></a></div></div>
+<button aria-label="Pause background" class="mono" id="motion"></button>
+</section>
+<section class="shell block" id="replay">
+<div class="label">01　/　GAMEPLAY</div>
+<div class="bar"><h2>Gameplay in real time</h2><div class="reelTools"><div aria-label="Replay policy" class="switch" id="reelModel"><button>SFT</button><button class="on">PPO</button></div><button id="reelPlay">Pause all</button></div></div>
+<p class="lead">These clips replay observations at their original pace. The label beside each game shows the last input submitted. The strip below traces each decision. Select a clip to inspect the observation, action, and timing for that step.</p>
+<div class="catalogBox">
+<div class="bar"><b>Game directory <span id="gameCount"></span></b><input aria-label="Search recorded games" id="findGame" placeholder="Search games" type="search"/></div>
+<div id="available"></div>
+<div class="pendingHead"><span id="pendingLabel"></span><button aria-controls="pending" aria-expanded="false" id="expandList">Show all ↓</button></div>
+<div id="pending"></div>
+</div>
+<div id="reels"></div>
+<div class="reelFoot"><span><i></i> Key press <i></i> wait　 <i></i> Pending</span><span>Recorded observations · 1× loop</span></div>
+<div class="detailHead" id="detail"><h3>Decisions and input timing</h3>
+<div class="modelRow"><div aria-label="Single-step policy" class="switch" id="model"><button>SFT</button><button>PPO</button></div><span id="modelNote"></span></div></div>
+<p class="intro">Blue means the model is still processing a request. An orange <code>wait</code> means the model chose to press no key. Green marks a key press. The walkthrough stretches each decision to four seconds while the timeline reports measured times.</p>
+<div id="deck">
+<div aria-label="Select game" id="pickGame"></div>
+<p id="gameGuide"></p>
+<div id="workbench">
+<div class="visual">
+<div class="filmbar"><span class="mono" id="shot"></span><span id="seedtag"></span></div>
+<div class="screen"><video aria-label="Model observations" id="focus" muted="" playsinline="" preload="auto"></video></div>
+<div class="filmbar"><span id="chosenModel"></span><span id="outcome"></span></div>
+</div>
+<div class="readout">
+<div class="overline"><span id="step"></span><span id="ticker"></span><span id="lap"></span></div>
+<div class="answer" id="answer"><span id="glyph"></span><div><b id="decision"></b><span id="decisionNote"></span></div></div>
+<div class="stages">
+<div><i></i><strong>Request sent</strong><span id="begin"></span></div>
+<div><i></i><strong>Action received</strong><span id="respond"></span></div>
+<div><i></i><strong>Input submission</strong><span id="send"></span></div>
+<div id="snapRow"><i></i><strong>Browser capture</strong><span id="snapRange"></span></div>
+<div><i></i><strong>Next request</strong><span id="next"></span></div>
+</div>
+<div aria-hidden="true" class="phase"><span></span><i></i></div>
+<p id="description"></p>
+</div>
+</div>
+<div class="transport">
+<button class="run" id="play"></button><button id="back">← Previous</button><button id="forward">Next →</button><button id="jumpKey">Next key press</button>
+<div class="switch" id="rates"><button class="on">Walkthrough</button><button>0.25×</button><button>1×</button></div>
+</div>
+<div aria-label="Action history" id="tape"></div>
+<div class="scrub"><span id="elapsed"></span><input aria-label="Seek to a decision" id="seek" max="1" min="0" step="1" type="range" value="0"/><span id="length"></span></div>
+<div class="traceBreakdown"><div class="bar"><strong id="traceTitle"></strong><span id="traceTotal"></span></div><div id="traceLine"></div><div id="traceKey"></div></div>
+</div>
+<p class="note">In the Flappy PPO clip, requests 47 and 48 start <b>174.26 ms</b> apart. The model returned <code>wait</code> after 79.66 ms. The browser took 90.13 ms to capture the next image. Input submission and other work accounted for the remaining 4.47 ms. <b>The game kept running during capture.</b> The next inference request could only start once the new image was ready.</p>
+<details><summary>How we recorded and timed the replays</summary><p>The SFT and PPO clips for each game share a seed. Switching policies preserves the relative time in the clip. Observations, step numbers, and episode lengths can differ. These examples illustrate the interaction loop. The evaluation section reports aggregate results from an earlier experiment.</p>
+<p>The walkthrough slows down the request, response, and submission phases by different amounts. Each video aligns the observed screenshot with the start of a client call and repeats it at 25 fps until a new observation arrives. The walkthrough holds the image steady through each decision. We measure time from <code>player.predict</code> and include the request and the wait for the response. The action comes from the model output. <code>input_submit</code> records when the client submits the input. The game processes it on its own update schedule. We measure browser capture with <code>screenshot_rpc</code>. The bars are proportional to measured time. We show capture separately only when its interval can be isolated. At the end of a clip we show only recorded events.</p></details>
+</section>
+<section class="band" id="pipeline"><div class="shell block">
+<div class="label">02　/　TASK INTEGRATION &amp; SFT DATA</div>
+<h2>Game integration and Oracle data collection</h2>
+<p class="lead">GameAgent draws on <a class="link" href="https://docs.harborframework.com/tasks/overview" rel="noopener" target="_blank">Harbor's task package design ↗</a> to group a game's objective, environment interface, and scoring rules. To add a game, developers implement capture, input handling, and end-of-episode verification. Data collection, training, and evaluation then share the same task interface.</p>
+<div class="flow">
+<div class="flowHeader"><b>GameAgent</b><span>Game task interface</span><span class="mono">TASK PACKAGE</span></div>
+<div class="foundation"><div><b>Task</b><span>Goal · Seed · Time limit</span></div><div><b>Environment</b><span>Launch · Observe · Act</span></div><div><b>Verification</b><span>Final state · Scoring</span></div></div>
+<svg aria-hidden="true" class="branches" preserveaspectratio="none" viewbox="0 0 900 56"><path d="M450 0V8Q450 26 430 26H170Q150 26 150 42V55M450 0V55M450 0V8Q450 26 470 26H730Q750 26 750 42V55" fill="none" stroke="#929eb9" stroke-width="2"></path><path d="M143 46L150 55L157 46M443 46L450 55L457 46M743 46L750 55L757 46" fill="none" stroke="#929eb9" stroke-width="2"></path></svg>
+<div id="routes">
+<button class="on"><span>SFT</span><strong>Oracle data</strong><em>Pair frames with actions</em></button>
+<button><span>RL</span><strong>Joint training</strong><em>Simulated timing</em></button>
+<button><span>EVAL</span><strong>Browser tests</strong><em>Native timing</em></button>
+</div>
+<div id="flowDetail"><div id="flowSteps"></div><p id="flowText"></p></div>
+</div>
+<div class="prose">
+<h3>From Oracle trajectories to SFT examples</h3>
+<p>An Oracle is a reference policy written for a specific game. It can inspect internal game state to choose an action. The collector records the screen and prompt available to the model at that instant and encodes the Oracle action as the training target. Internal state is used only to make decisions and verify them.</p>
+<p>For the latest collection run, we replay request durations from native evaluations in sequence. We subtract the time already spent computing the Oracle action and checking its label. The collector parses the label with the model's action parser, checks key combinations, durations, and queued inputs, and compares them with the game's input receipts.</p>
+<p>The current supervised fine-tuning (SFT) snapshot contains <b class="ink">1,102,899 training decisions across 31 games</b> and 47,679 validation decisions. Each example represents one decision, so a single episode can contribute many examples. <b>We are still collecting and checking data for more games.</b></p>
+</div>
+<div class="instrument" id="examples">
+<div class="bar"><strong>Training examples and prompts</strong><span class="mono">SFT　/　TRAIN</span></div>
+<div class="promptMenu"><div class="bar"><span id="promptCount"></span><input aria-label="Search training examples by game" id="findPrompt" placeholder="Search examples" type="search"/></div><div aria-label="Select a training example" id="promptGames"></div></div>
+<div id="sampleHead"></div><div class="exampleGrid">
+<div><div class="exampleFrame" id="exampleFrames"></div><div id="framePicker"></div><div class="targetBar"><span>Target action</span><kbd id="target"></kbd></div></div>
+<div><div class="exampleHeader"><b>User Prompt</b><span id="order"></span></div><pre id="question" lang="en"></pre></div>
+</div>
+<details id="sys"><summary>System Prompt</summary><pre id="systemText" lang="en"></pre></details>
+</div>
+<p class="note">The image, messages, and target action belong to the same example. For Minesweeper and Wordle we show only the action field of the target response. Flappy takes a single key, while OvO specifies both a key combination and the interval over which it applies. Switch games to compare action formats.</p>
+</div></section>
+<section class="band" id="native"><div class="shell block">
+<div class="label">03　/　NATIVE TIMING</div>
+<h2>Native timing <span class="qual">Browser evaluation</span></h2>
+<p class="lead">We evaluate in a running browser. The game updates throughout inference, input queuing, and screen capture. We record the times of <b class="ink">frame sampling</b>, <b class="orange">input dispatch</b> and the next observation to determine when the agent first sees the effect of its action.</p>
+<p class="intro">Both SFT requests below took about 75 ms. In Dino the second frame arrived before dispatch. In Flappy it already showed the effect of the flap.</p>
+<div class="instrument">
+<div class="bar"><strong>Native events · milliseconds</strong><div class="tabs" id="snap"><button>Frame 1</button><button>Frame 2</button><button>Frame 3</button></div></div>
+<div id="lanes"></div>
+<div class="clockCtrl"><button id="clockPlay">Replay</button><input aria-label="Game clock" id="timer" max="390" min="0" type="range" value="190"/><b class="mono" id="time"></b></div>
+<div class="legend"><span>● Observation</span><span class="orange">◆ Input dispatch</span><span>Dashed line · Playhead</span></div>
+</div>
+<p class="note">Both episodes used the same SFT model. Time zero is the first observed frame in each clip. Dino provides a frame timestamp. For Flappy, we estimate frame time from pipe displacement. Scrubbing shows the latest recorded observation without interpolating frames.</p>
+<div class="two"><article><h3>Dino · Observation before dispatch</h3><p>At step 40 the model returned Up. At +100 ms the jump had just entered the queue and the next observation still showed the dinosaur on the ground. The game dispatched the key at +121 ms. The first observation showing the jump came at +202 ms. Comparing only the first two images could make an ordinary delay look like a lost input.</p></article><article><h3>Flappy · Sampling after dispatch</h3><p>The input entered the queue at roughly +130 ms. The client requested a screenshot at +133 ms. The flap took effect around +135 ms, and the browser sampled the image around +187 ms. The bird had about 52 ms to move. The sampling time determines what the model can see.</p></article></div>
+</div></section>
+<section class="shell block" id="sim">
+<div class="label">04　/　SIMULATED TIMING</div>
+<h2>Simulated timing <span class="qual">Parallel training</span></h2>
+<p class="lead">Hundreds of games can request actions from the same inference cluster. Imagine a cactus ahead in Dino. A jump usually takes 80 ms to predict, but queuing adds another 105 ms. If the game advances for all 185 ms, the dinosaur might hit the cactus. Pausing the game immediately after capture would let the agent jump the instant it sees the obstacle.</p>
+<p class="lead"><b>We want concurrency to change collection throughput while preserving the reaction window measured in the browser.</b> We measure capture, inference, and input timing for each game, then advance every simulator on its own time budget.</p>
+<div class="story">
+<div class="bar"><strong>Three events in one decision</strong><span class="mono">DINO / RECORDED OBSERVATIONS</span></div>
+<div class="frames">
+<div><div class="storyPic"><img alt="Dinosaur before jumping" id="frameBefore"/></div><h3><i>F<sub>k</sub></i> Current observation</h3><p>The index k counts decisions. The model sees a screenshot taken for decision k. That image stays fixed while the obstacle keeps approaching.</p></div>
+<div><div class="storyPic actionPic"><kbd>↑</kbd><span>Up</span></div><h3><i>A<sub>k</sub></i> Action</h3><p>The model chooses to jump based on that image. The client queues the key press, and the game processes it on a later update.</p></div>
+<div><div class="storyPic"><img alt="Dinosaur still on the ground in the next observation" id="frameAfter"/></div><h3><i>F<sub>k+1</sub></i> Next observation</h3><p>The browser samples the image for decision k + 1 at +100 ms. The key is dispatched at +121 ms, so the dinosaur is still on the ground in this image.</p></div>
+</div>
+<p class="storyNote">The game may render several frames between observations. Here the first visible evidence of the jump appears in the third observation, at +202 ms.</p></div>
+<div class="prose"><h3>Running inference and simulation in parallel</h3>
+<ol class="steps">
+<li><b>Freeze the observation.</b> Once the image is sent, this request can use only that image and the preceding context.</li>
+<li><b>Start both processes.</b><span class="swatch wallTime">The inference service</span> generates an action under the current load. <span class="swatch gameTime">The simulator</span> advances by a sampled decision budget. Only previously submitted inputs can take effect during this interval.</li>
+<li><b>Wait for both processes.</b> If inference finishes first, hold the action. If simulation finishes first, pause the game clock. <span class="swatch joinTime">Submit the new action when both are ready.</span></li>
+</ol>
+<p>Drag the slider to see how queuing changes the submission time. This example fixes the in-game decision budget at 80 ms. During training we sample budgets around a calibrated value.</p></div>
+<div class="diagram">
+<div class="bar"><strong>Inference load and game time</strong><span class="mono">FLAPPY / FIXED 80 MS BUDGET</span></div>
+<div id="parallel"></div>
+<label class="clockCtrl">Request time <input id="wallms" max="300" min="30" step="5" type="range" value="185"/><b class="mono" id="reqms"></b></label>
+<p id="explain"></p>
+</div>
+<div class="prose">
+<h3>Screen capture also takes game time</h3>
+<p>Consider the central values of Flappy's timing profile. A capture takes 100 ms. The browser samples the frame 55 ms into the capture, leaving 45 ms to return the image. After another 80 ms for the decision, the client submits the flap at <b class="ink">+125 ms</b>. The game advances 55 ms before the next image is sampled, so the two observations are <b class="ink">180 ms</b> apart.</p>
+<p>Switch to Dino. Both the jump submission and the next frame sample occur at +97 ms. The two games give the model the same 80 ms decision budget but can show different feedback in the next observation.</p>
+</div>
+<div class="diagram" id="budget">
+<div class="bar"><strong>Observation → Input → Next observation</strong><div class="tabs" id="games"></div></div>
+<div id="budgetDraw"></div>
+<div class="clockCtrl"><label for="pms">Decision budget</label><input id="pms" step="1" type="range"/><b class="mono" id="predms"></b></div>
+<p id="budgetText"></p>
+</div>
+<div class="prose">
+<h3>Calibrating the simulator with replays</h3>
+<p>We first replay recorded inputs without the model to isolate differences in physics and rendering. We then let the model act on new observations and locate the first divergence in the images or actions. This second pass captures how the policy responds to changes in the scene.</p>
+<p><b>A 0.4 ms timing error compounds in Flappy.</b> Pipes move with elapsed time, while the bird moves with physics updates. Our earlier simulator updated the bird every 16 ms. Across 73 native episodes we estimated a mean interval of 16.4 ms. Over 4.1 seconds that gap adds up to about six extra updates. All eight selected seeds with positive native scores fell to zero on replay. After calibration, replay reproduced the pipe counts for all eight seeds and both zero-score controls. Scores still varied when the model chose actions again.</p>
+</div>
+<div class="diagram" id="blockers">
+<div class="bar"><strong>From dispatch to input processing</strong><span class="mono">TEMPLE RUN / FOUR EVENTS</span></div>
+<div class="legend"><span class="ink">■ Native browser</span><span>■ Simulation</span><span>Time from dispatch to processing, in ms</span></div>
+<div id="stalls"></div>
+<p>The browser encodes a screenshot synchronously after dispatching a key. Encoding can block a game update even after the key arrives. If the simulator spends all that time advancing the game, it may process the input too early. These four events illustrate the difference. We would need more data to estimate its effect on episode scores.</p>
+</div>
+<div class="theory">
+<div class="label">TIMING MODEL</div><h3>Timing between observations</h3>
+<p>For games that sample at a fixed fraction of the capture budget and submit inputs separately, we split the decision cycle into two intervals.</p>
+<div class="eqPair">
+<div><small>01 · Observation to submission</small><img alt="\Delta_{\rm before}=(1-\alpha_k)C_k+P_k+L_k" class="math" src="./assets/math/eq-01.svg" style="width:309.61999999999995px"/><p>Add the remaining capture time, the decision budget, and any delay needed to meet the earliest permitted submission time.</p></div>
+<div><small>02 · Submission to next observation</small><img alt="\Delta_{\rm after}=R_k+\alpha_{k+1}C_{k+1}" class="math" src="./assets/math/eq-02.svg" style="width:244.07999999999998px"/><p>Complete any remaining minimum cycle time, then advance to the sampling point of the next capture.</p></div>
+</div>
+<div class="eqTerms"><span><i>C</i> Capture budget</span><span><i>α</i> Fraction before sampling</span><span><i>P</i> Decision budget</span><span><i>L</i> Delay before submission</span><span><i>R</i> Delay after submission</span></div>
+<details><summary>Other capture protocols</summary><p>Cubefield waits for the next render callback. If the wait exceeds the capture budget, the wait determines the capture duration. Temple Run combines input submission and capture in a single call, preserving their internal order. In 2048 and Wordle the agent observes the board after each turn resolves.</p></details>
+</div>
+</section>
+<section class="band" id="test"><div class="shell block">
+<div class="label">05　/　LATENCY SENSITIVITY</div><h2>Latency sensitivity and timing jitter</h2>
+<p class="lead">In Cubefield the agent steers through obstacles at high speed. We fixed the PPO policy, 50 map seeds, and a target of 150,000 points. We varied only the simulated capture budget. At 20 ± 5 ms, 47 episodes reached the target. At 30 ± 10 ms, 20 did. The ± values describe the sampling range for each cycle.</p>
+<div class="instrument">
+<div class="bar"><strong>One cell per seed</strong><div class="tabs" id="cubeModes"><button class="on">20 ± 5 ms</button><button>30 ± 10 ms</button></div></div>
+<div id="field"><div><b id="pass"></b><span>reached the target</span><p id="mean"></p></div><div id="seeds"></div></div>
+<div class="legend"><span class="ink">■ Target reached</span><span>□ Below target</span><span>Select a seed to compare scores</span></div>
+<div id="seedinfo"></div></div>
+<div class="two"><article><h3>Observation intervals in dense sections</h3><p>Between 64,000 and 69,000 points, the two settings produced mean observation intervals of 179.88 and 189.94 ms. With the same model running two native episodes per GPU, the mean was 198.82 ms. The second setting was closer but still short. Different numbers of episodes reached this section, so these measurements help diagnose the discrepancy.</p></article><article><h3>Paired results and limitations</h3><p>Moving from 20 ± 5 to 30 ± 10 ms lowered scores on 30 seeds, left 19 unchanged, and improved one. The mean task score difference was −0.3043, with a paired 95% interval of [−0.382, −0.227]. The center and spread changed together, so we cannot isolate their effects. Level generation and visual effects may share a random stream. Even a matching seed can produce different obstacles.</p></article></div>
+<aside class="insight"><h3>Generalization across hardware</h3>
+<p>In a later six-game run, we sampled Cubefield's capture budget uniformly from <b>20–40 ms</b> each cycle and varied the decision budget within <b>160 ± 15 ms</b>. The policy encountered a range of response windows. Because the experiment above changed both the center and the spread of the capture budget, it cannot establish the benefit of jitter alone.</p>
+<p>On a new GPU, we would measure capture, inference, and input dispatch times again and compare native scores on the same seeds. A different model can also change action choices, which requires a separate comparison. Generalization across hardware and models remains an open question.</p></aside>
+</div></section>
+<section class="shell block" id="training">
+<div class="label">06　/　MULTI-GAME PPO</div>
+<h2>Joint PPO training across games</h2>
+<div class="soon"><b>COMING SOON</b><strong>Training across 40+ games</strong><span>Data collection and verification in progress</span></div>
+<p class="lead">The curves below come from a six-game run. Each round collected 32 episodes per game, 192 in total. GameAgent recorded observations and input receipts. SlimeCUA aligned each action with the sampling probabilities of its response tokens and the corresponding change in game progress. Proximal policy optimization (PPO) updated the policy and value models for the next round.</p>
+<div class="plotBox">
+<div class="bar"><strong>Mean episode reward</strong><span class="mono">First 120 rounds · 192 episodes per round</span></div>
+<div id="curves"></div>
+<div class="plotLayout"><div class="plotMain">
+<div class="plotKey"><span>Round mean</span><span>Five-round moving average</span></div>
+<div id="rewardPlot"></div>
+<label class="scrub">0<input aria-label="Select training round" id="round" max="119" min="0" type="range" value="119"/><span id="roundEnd"></span></label>
+</div>
+<div class="rewardStat"><strong id="metricTitle"></strong><span>Round <em id="whichRound"></em><b id="roundReward"></b></span><span>Mean · rounds 0–4 <b id="first5"></b></span><span><em id="endWindow"></em> mean <b id="last5"></b></span><button aria-pressed="false" id="axisToggle">Start y-axis at zero</button></div></div>
+<p class="note">The x-axis covers rounds 0–119. The y-axis scales to the selected series. We compute the six-game average by giving equal weight to the mean episode reward of each game.</p>
+</div>
+<p class="note">This chart covers the early part of training. Dino rewards declined later in the run. Training rewards and native task scores use different definitions. Tetris used a discount factor of 0.99 here and 0.95 in the earlier run used for native evaluation below.</p>
+<div class="diagram" id="rewards">
+<div class="bar"><strong>Step rewards and native scores</strong><div aria-label="Reward groups" class="tabs" id="rewardGroups"><button>First six</button><button>Next six</button><button>Other tasks</button></div></div>
+<p>We record progress at each valid input submission. The reward for that step is the difference between consecutive progress readings multiplied by the reward scale. For the final step we use the terminal state.</p>
+<table aria-label="Training progress and native task scores" id="rewardRules">
+<thead><tr><th scope="col">Game</th><th scope="col">Progress for PPO</th><th scope="col">Native task score</th></tr></thead>
+<tbody>
+<tr><th scope="row">Flappy</th><td>Pipes passed ÷ 10</td><td>Most pipes passed ÷ 10</td></tr>
+<tr><th scope="row">Temple Run</th><td>Score ÷ 20,000</td><td>Score ÷ 20,000, with timing and termination checks</td></tr>
+<tr><th scope="row">Dino</th><td>Score ÷ 1,000</td><td>Highest score ÷ 1,000</td></tr>
+<tr><th scope="row">Tetris</th><td>Lines cleared ÷ 60</td><td>Lines cleared ÷ 60</td></tr>
+<tr><th scope="row">Pac-Man</th><td>Score ÷ 6,000</td><td>Best score in one life ÷ 6,000</td></tr>
+<tr><th scope="row">Cubefield</th><td>Score ÷ 150,000</td><td>Score ÷ 150,000</td></tr>
+</tbody>
+<tbody hidden="">
+<tr><th scope="row">Snake</th><td>Apples eaten ÷ 20</td><td>Most apples eaten ÷ 20</td></tr>
+<tr><th scope="row">Breakout</th><td>Balls returned ÷ 20, can exceed 1</td><td>1 for clearing all bricks and winning</td></tr>
+<tr><th scope="row">Gold Miner</th><td>Peak earnings ÷ episode goal</td><td>Peak earnings ÷ episode goal, full credit for a win</td></tr>
+<tr><th scope="row">Whack-a-Mole</th><td>Net hits ÷ 20, can exceed 1. Bombs incur a penalty.</td><td>First-round net hits ÷ 20, clipped to [0, 1]. An unfinished round scores 0.</td></tr>
+<tr><th scope="row">Doodle Jump</th><td>Score ÷ 1,000, can exceed 1</td><td>1 for finishing alive at the target score with the correct end condition</td></tr>
+<tr><th scope="row">Mario</th><td>Farthest horizontal position reached alive ÷ 6,320</td><td>Peak progress ÷ 100, full credit for reaching the flag</td></tr>
+</tbody>
+<tbody hidden="">
+<tr><th scope="row">2048</th><td>Total merge score ÷ 1,024, can exceed 1</td><td>1 for reaching the target tile or score</td></tr>
+<tr><th scope="row">Wordle</th><td>(Best green count in a row + attempts left on success) ÷ 10</td><td>1 for guessing the target word</td></tr>
+<tr><th scope="row">Minesweeper</th><td>Best safe cells revealed while alive ÷ safe cells, or best net correct flags while alive ÷ mines</td><td>1 for meeting the task's safe-cell or flag target</td></tr>
+<tr><th scope="row">Astray</th><td>Up to 0.5 for shortening the path to the exit, plus a time bonus on completion</td><td>1 for escaping the maze</td></tr>
+<tr><th scope="row">Vex 3</th><td>(Most checkpoints reached + exit indicator) ÷ (total checkpoints + 1)</td><td>Best checkpoint count ÷ target. Some tasks also require an exit.</td></tr>
+<tr><th scope="row">OvO</th><td>Up to 0.5 for approaching the exit or coin, plus a time bonus on success</td><td>1 for advancing or collecting the required coin</td></tr>
+</tbody>
+</table>
+<div class="ruleNotes">
+<p><b>Flappy</b> Passing a fourth pipe raises progress from 0.3 to 0.4. With a reward scale of 1, this step earns <b>+0.1</b>. Progress and task scores are capped at 1 for these six games.</p>
+<p hidden=""><b>Breakout</b> Each return adds 0.05 to progress, giving the policy feedback even if it fails to clear the board. Ratios are capped at 1 unless otherwise noted.</p>
+<p hidden=""><b>Astray and OvO</b> Completing the objective earns the full 0.5 base reward plus 0.5 ÷ (1 + t/h), where t is simulated time in seconds. We use h = 10 s for Astray and 3.5 s for OvO. In Minesweeper, incorrect flags reduce the net count, whose record starts at zero. Vex 3 caps its task score at 1.</p>
+</div></div>
+<div class="prose" id="balancing"><h3>Balancing policy updates across games</h3>
+<p>Even at 32 episodes per game, longer runs contribute more response tokens. Longer action formats also add tokens to the loss for each decision. Differences in reward scales can further concentrate the update signal in a few games.</p>
+<p>In a separate <b>12-game training run</b>, we tracked each game's valid response token count and recent advantage magnitude. We assigned less weight per token to games with more tokens or larger advantages. We normalized these weights for the policy update. The value model still fit the original discounted returns.</p></div>
+<div class="diagram" id="balance">
+<div class="bar"><strong>Share of absolute advantage by game</strong><span class="mono" id="balanceRound"></span></div>
+<div class="legend"><span>● Before weighting</span><span class="ink">● After weighting and clipping</span><span>Dashed line · Equal share of 8.33%</span></div>
+<div id="shares"></div>
+<label class="clockCtrl">Round <input id="balanceSlider" max="58" min="0" type="range" value="58"/><b id="balanceId"></b></label>
+<p id="balanceNote"></p>
+</div>
+<p class="note">We measure each game's share of absolute advantage over valid response tokens. This describes the signal entering the policy loss. Probability ratios and PPO clipping also affect the gradient. Drag the slider to explore all 59 recorded rounds.</p>
+<div class="theory" id="ppo">
+<div class="label">POLICY UPDATE</div><h3>From game progress to a PPO update</h3>
+<p>These settings come from the 12-game run. We index games by g and valid actions by t. The submission time is b, and p measures game progress. This run used a reward scale s of 1 and discounted returns by valid decision step.</p>
+<div class="eqTriplet">
+<div><small>01 · Step reward</small><img alt="r_t=s\,[p_g(b_{t+1})-p_g(b_t)] " class="math" src="./assets/math/eq-03.svg" style="width:253.11999999999998px"/><p>The current action receives the change in progress between submissions. Earlier inputs may still have delayed effects during that interval.</p></div>
+<div><small>02 · Discounted return</small><img alt="G_t=r_t+\gamma_g G_{t+1}" class="math" src="./assets/math/eq-04.svg" style="width:172.89px"/><p>The return after termination is zero. Tetris and Snake use a discount factor of 0.99. The other ten games use 0.95.</p></div>
+<div><small>03 · Advantage</small><img alt="A_t=G_t-V_{\rm old}(o_t)" class="math" src="./assets/math/eq-05.svg" style="width:180.79999999999998px"/><p>The old value model estimates the return before the first response token. A positive advantage means the actual return exceeded that estimate.</p></div>
+</div>
+<details id="weightMath"><summary>How we weight each game's policy updates</summary>
+<p>We scale advantages by the standard deviation across valid decisions in the batch, preserving the sign. Each decision contributes ℓ valid response tokens. For each game, we compute the total token count N and the token-weighted mean absolute advantage m.</p>
+<div class="eqPair">
+<div><small>Batch scaling and token counts</small><img alt="\widetilde A_t=\frac{A_t}{\max(\mathrm{sd}(A),0.02)+10^{-6}}" class="math" src="./assets/math/eq-06.svg" style="width:231.64999999999998px"/><img alt="N_g=\sum_{t\in g}\ell_t,\quad m_g=\frac{\sum_{t\in g}\ell_t|\widetilde A_t|}{N_g}" class="math" src="./assets/math/eq-07.svg" style="width:271.2px"/></div>
+<div><small>Smoothing advantage magnitudes</small><img alt="e_g=0.7e_g^{\rm prev}+0.3m_g" class="math" src="./assets/math/eq-08.svg" style="width:219.21999999999997px"/><img alt="d_g=\max(e_g,0.005)" class="math" src="./assets/math/eq-09.svg" style="width:205.65999999999997px"/><p>We initialize the moving average with the first observed m and update it each round. The floor limits amplification when the magnitude is small.</p></div>
+<div><small>Normalizing game weights</small><img alt="u_g=\min\!\left(10,\frac{\bar N}{N_g}\frac{\bar d}{d_g}\right)" class="math" src="./assets/math/eq-10.svg" style="width:197.74999999999997px"/><img alt="w_g=\frac{u_g\sum_h N_h}{\sum_h N_h u_h}" class="math" src="./assets/math/eq-11.svg" style="width:109.60999999999999px"/><p>Bars denote means across games with valid decisions in this batch. The mean weight across valid response tokens is 1 after normalization.</p></div>
+<div><small>Policy advantage and plotted share</small><img alt="B_t=\mathrm{clip}(w_g\widetilde A_t,-10,10)" class="math" src="./assets/math/eq-12.svg" style="width:261.03px"/><img alt="S_g(X)=\frac{\sum_{t\in g}\ell_t|X_t|}{\sum_t\ell_t|X_t|}" class="math" src="./assets/math/eq-13.svg" style="width:150.29px"/><p>The gray bars use scaled advantages. The blue bars use the weighted and clipped advantages B.</p></div></div>
+</details>
+<h3 class="lossHead">Policy and value losses</h3>
+<p>A single action can span several tokens. All valid response tokens in decision t share a weighted advantage B and an unweighted discounted return G. The index j denotes the position in the response. Both losses average over valid response tokens.</p>
+<div class="eqPair lossGrid">
+<div><small>ACTOR / Policy update</small>
+<p>For the same observation and response prefix, we compare the probability of each token under the current and rollout policies. Rollout probabilities stay fixed during the update.</p>
+<img alt="\Delta_{t,j}=\log p_\theta-\log p_{\rm roll}" class="math" src="./assets/math/eq-14.svg" style="width:232.77999999999997px"/>
+<img alt="\rho_{t,j}=\exp(\mathrm{clip}(\Delta_{t,j},-20,20))" class="math" src="./assets/math/eq-15.svg" style="width:314.14px"/>
+<p>We bound the log probability difference for numerical stability and clip the probability ratio to [0.80, 1.28].</p>
+<img alt="\bar\rho_{t,j}=\mathrm{clip}(\rho_{t,j},0.80,1.28)" class="math" src="./assets/math/eq-16.svg" style="width:265.54999999999995px"/>
+<img alt="h_{t,j}=\min(\rho_{t,j}B_t,\bar\rho_{t,j}B_t)" class="math" src="./assets/math/eq-17.svg" style="width:240.68999999999997px"/>
+<p>For negative advantages, dual clipping with a coefficient of 3 limits extreme losses on individual tokens.</p>
+<img alt="h^*_{t,j}=\max(h_{t,j},3B_t)\quad (B_t&amp;lt;0)" class="math" src="./assets/math/eq-18.svg" style="width:328.83px"/>
+<img alt="h^*_{t,j}=h_{t,j}\quad (B_t\geq 0)" class="math" src="./assets/math/eq-19.svg" style="width:201.14px"/>
+<div class="lossResult"><img alt="L_{\rm actor}=-\mathbb{E}_{t,j}[h^*_{t,j}] " class="math" src="./assets/math/eq-20.svg" style="width:185.32px"/></div>
+</div>
+<div><small>CRITIC / Value update</small>
+<p>Each response position predicts the original discounted return. Dynamic game weights apply only to policy updates, leaving the value target unchanged.</p>
+<p>Let the current prediction be V and the previous prediction be V<sub>old</sub>. We clip the change to ±0.5 around the previous prediction.</p>
+<img alt="V_{\rm clip}=V_{\rm old}+\mathrm{clip}(V-V_{\rm old},-0.5,0.5)" class="math" src="./assets/math/eq-21.svg" style="width:398.89px"/>
+<p>We compute the squared errors of both the current and clipped predictions against the same target.</p>
+<img alt="E_{t,j}=(V-G_t)^2" class="math" src="./assets/math/eq-22.svg" style="width:161.58999999999997px"/>
+<img alt="E^{\rm clip}_{t,j}=(V_{\rm clip}-G_t)^2" class="math" src="./assets/math/eq-23.svg" style="width:201.14px"/>
+<p>We take the larger error at each position. Even if the current prediction moves close to the target in one update, the loss still accounts for the error under the constrained update.</p>
+<div class="lossResult"><img alt="L_{\rm critic}=\frac{1}{2}\mathbb{E}_{t,j}\!\left[\max(E_{t,j},E^{\rm clip}_{t,j})\right] " class="math" src="./assets/math/eq-24.svg" style="width:301.71px"/></div>
+</div></div>
+</div>
+</section><section class="band" id="results"><div class="shell block">
+<div class="label">07　/　NATIVE EVALUATION</div><h2>Native evaluation and validity checks</h2>
+<p class="lead">In the earlier six-game experiment, we compared SFT and PPO on the same held-out seeds. The browser kept its native clock and both policies ran with the same resource allocation.</p>
+<ol class="principles">
+<li><b>Match tasks and protocols</b><p>Fix evaluation seeds, browser and game versions, image and action interfaces, decoding parameters, and time budgets.</p></li>
+<li><b>Isolate compute</b><p>Each GPU serves one evaluation model. The game and browser processes run on assigned physical CPU cores.</p></li>
+<li><b>Fix concurrency</b><p>Cubefield and Temple Run use two episodes per GPU. Other games use one. Both episodes on a shared GPU use the same resource allocation.</p></li>
+<li><b>Separate cold starts</b><p>Report the first step separately. For subsequent steps, report the median and P95 for capture, request queuing, model calls, input submission, and the full decision cycle.</p></li>
+<li><b>Verify input delivery</b><p>Policy failures count. A zero from Flappy's slow first request stays in the results. We exclude a Pac-Man run where the policy requested Down but the game received no key.</p></li>
+<li><b>Pair by seed</b><p>Compute each model's mean over valid episodes within each game. For differences, keep only pairs where both runs are valid and bootstrap seeds within each game.</p></li>
+</ol>
+<div class="diagram results">
+<div class="bar"><strong>Six-game browser evaluation</strong><div class="tabs" id="views"><button class="on">Task score</button><button>Paired change</button><button>Latency</button></div></div>
+<div id="graph"></div><p class="note" id="graphHelp"></p></div>
+<div class="prose">
+<h3>Paired results by game</h3>
+<p>In Flappy, SFT reached the target on 0 of 80 seeds and PPO on 36. PPO scored higher on 68 seeds, tied on 11, and scored lower on one. Paired intervals lie above zero for Flappy, Dino, and Temple Run. They cross zero for the other three games. All six games were part of PPO training. We held out seeds within each game, so transfer to unseen games remains untested.</p>
+</div>
+</div></section>
+<section class="shell block" id="future">
+<div class="label">COMING SOON</div>
+<h2>Joint training across 40+ games</h2>
+<p class="lead">We are collecting and verifying the next batch of SFT data. We plan to train a shared policy across more than 40 games and report the training curves and native scores on matched held-out tasks.</p>
+</section></main>
+<footer><div class="shell bar"><a class="logo" href="#home"><svg><use href="#mark"></use></svg>Real-Time Gameplay Agents</a><span>Research update · 17 December 2026</span><a href="#home">Back to top ↑</a></div></footer>
+</body></html>
