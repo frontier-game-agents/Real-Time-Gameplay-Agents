@@ -54,3 +54,4 @@ The current site distinguishes available replays from pending uploads. The 43 ca
 ## Asset notes
 
 The site includes local subsets of Archivo and Noto with their SIL Open Font License notices in `assets/`. The Chinese fallback is a subset of Droid Sans Fallback from the Android Open Source Project, packaged as WOFF for this site. See `assets/DroidSans-Apache-2.0.txt`. Game recordings and screenshots are research examples. Game names, images and trademarks belong to their respective owners.
+
