@@ -464,6 +464,38 @@ tabs('routes',i=>{
 $('#routes button').click()
 
 
+// Share one native dialog between the atlas and the training observations.
+const viewer=document.createElement('dialog')
+viewer.className='shotViewer'
+viewer.setAttribute('aria-labelledby','shotTitle')
+viewer.innerHTML='<div><b id="shotTitle"></b><button type="button" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18L18 6"/></svg></button></div><img alt="">'
+document.body.append(viewer)
+const closeShot=viewer.querySelector('button')
+closeShot.setAttribute('aria-label',tr('关闭大图','Close image'))
+closeShot.onclick=()=>viewer.close()
+viewer.onclick=e=>{
+ if(e.target===viewer || e.target.tagName==='IMG')viewer.close()
+}
+function zoomable(img){
+ const button=document.createElement('button')
+ button.type='button'
+ button.className='zoomShot'
+ button.setAttribute('aria-haspopup','dialog')
+ button.title=tr('点击放大','Enlarge screenshot')
+ button.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6-6.5 6.5M4 14v6h6m-6 0 6.5-6.5"/></svg>'
+ button.prepend(img)
+ button.onclick=()=>{
+  if(!img.naturalWidth)return
+  viewer.querySelector('img').src=img.src
+  $('#shotTitle').textContent=img.alt
+  viewer.style.setProperty('--ratio',img.naturalWidth/img.naturalHeight)
+  viewer.showModal()
+ }
+ return button
+}
+const thumb=$('#inspectorFrame')
+$('.mapInspect').prepend(zoomable(thumb))
+
 $('#promptGames').innerHTML=prompts.map(r=>'<button>'+catalog[r.id]+'</button>').join('')
 function findSamples(){
  const q=keyOf($('#findPrompt').value)
@@ -481,7 +513,7 @@ tabs('promptGames',i=>{
  function display(k){
   const img=new Image()
   img.id='exampleImg';img.alt=catalog[row.id]+tr(" 训练观测 "," training observation ")+(k+1);img.src=asset(row.images[k])
-  $('#exampleFrames').replaceChildren(img)
+  $('#exampleFrames').replaceChildren(zoomable(img))
   setActive(all('#framePicker button'),k)
  }
  tabs('framePicker',display);display(0)
