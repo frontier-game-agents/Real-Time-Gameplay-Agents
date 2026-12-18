@@ -3,8 +3,8 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
-<title>Real-Time Gameplay Agents · 实时游戏中的延迟建模、SFT 与 RL</title>
-<meta content="观看智能体在浏览器中的实时游戏实录，逐步分析输入时序，了解延迟建模、Oracle 数据采集与多游戏 PPO 训练。" name="description"/>
+<title>Real-Time Gameplay Agents · 实时交互与多游戏 PPO</title>
+<meta content="从原生浏览器测量到多游戏 PPO。在 43 个游戏条目中探索操作示范、延迟对齐、PPO 训练和标准评测。" name="description"/>
 <meta content="#254eff" name="theme-color"/>
 <link href="../en/" hreflang="en" rel="alternate"/>
 <link href="../zh/" hreflang="zh-CN" rel="alternate"/>
@@ -13,33 +13,78 @@
 <link href="../style.css" rel="stylesheet"/>
 <script defer="" src="../data/records.js"></script>
 <script defer="" src="../reader.js"></script></head>
-<body>
+<body><canvas aria-hidden="true" id="sky"></canvas>
 <svg height="0" style="position:absolute" width="0"><symbol id="mark" viewbox="0 0 58 40"><path d="M0 4h21v6h7v6h7v8h-7v6h-7v6H0l16-16zM27 4h14v6h7v6h7v8h-7v6h-7v6H27l16-16z" fill="currentColor"></path></symbol></svg>
 <header><div class="shell top"><a class="logo" href="#home"><svg><use href="#mark"></use></svg>Real-Time Gameplay Agents</a>
-<nav><a href="#replay">游戏实录</a><a href="#pipeline">数据采集</a><a href="#native">原生时序</a><a href="#sim">模拟时序</a><a href="#test">时序对照</a><a href="#training">联合训练</a><a href="#results">原生评测</a></nav>
+<nav><a href="#atlas">训练流程</a><a href="#learning">训练曲线</a><a href="#replay">实录</a><a href="#native">问题建模</a><a href="#sim">延迟对齐</a><a href="#pipeline">数据与 SFT</a><a href="#training">多游戏 PPO</a><a href="#results">标准评测</a><a href="#test">延迟敏感性</a></nav>
 <a href="../en/" hreflang="en" id="language" lang="en">English</a></div><div id="read"></div></header>
 <main id="home">
 <section id="hero">
 <video hidden="" id="montage" loop="" muted="" playsinline=""></video><canvas aria-hidden="true" id="wall"></canvas>
-<div class="ticket"><div class="eyebrow"><b></b> STREAMING OBSERVATIONS　/　REAL-TIME CONTROL</div>
-<h1>Real-Time <em>Gameplay Agents</em></h1>
-<h2>实时游戏中的延迟建模、SFT 与 RL</h2>
-<p>从模型看到画面到游戏执行动作，场景一直在变化。<br/>我们在浏览器中测量这段延迟，在并发训练中复现动作生效的时序。</p>
-<div class="cta"><a class="primary" href="#replay"><i class="tri"></i>观看游戏实录</a><a class="secondary" href="#sim">模拟时序 <span>↓</span></a></div></div>
+<div class="shell cover">
+<div class="stamp"><i></i> FRONTIER GAME AGENTS <span></span> RESEARCH REPORT</div>
+<h1>Real-Time<br/><em>Gameplay Agents</em></h1>
+<h2>一个模型，实时玩多款游戏</h2><p>我们用 Oracle 示范微调同一个视觉模型，再以多游戏 PPO 训练它把握操作时机。训练时并发模拟各款游戏的时序，评测时回到真实浏览器。</p>
+
+<div class="jump"><a href="#replay"><i class="tri"></i>观看游戏实录</a><a href="#atlas">探索训练流程 <span>↓</span></a></div></div>
 <button aria-label="暂停背景" class="mono" id="motion"></button>
-</section>
+</section><section id="atlas"><div class="atlasLayout">
+<div class="mapTitle"><div class="label">01　/　PIPELINE</div>
+<h2>同一个模型，跨游戏训练</h2>
+<p><b>43 个游戏条目</b>（含变体）共用一套交互接口。回合制任务等待下一步输入，时序影响较弱。实时游戏在推理期间继续运行，按键稍晚就可能错过落点。</p>
+<div class="dataBadge"><strong>100 万<sup>+</sup></strong><b>条 SFT 训练决策</b><span><i></i>持续采集中</span></div></div>
+<div class="galaxy">
+<svg aria-hidden="true" height="100%" id="net" width="100%"></svg>
+<div class="taskHub"><i></i>GameAgent <span>Harness</span></div>
+<div class="stageSet"><div class="hub sft"><i class="dial"></i><svg aria-hidden="true" class="glyph" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 32 30"><path d="M5 18V4h19M9 22V8h19M13 12h18v13H13zM17 17h8m-8 4h5"></path></svg><strong>SFT</strong><b>Oracle 示范</b><span>实测延迟回放</span></div><div class="hub rl"><i class="dial"></i><svg aria-hidden="true" class="glyph" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 32 30"><path d="M2 7h9l6 8h13M2 22h9l6-7M2 15h8M25 10l5 5-5 5"></path><circle cx="4" cy="7" r="1"></circle><circle cx="4" cy="22" r="1"></circle></svg><strong>RL</strong><b>并发采样</b><span>PPO 更新</span></div><div class="hub eval"><i class="dial"></i><svg aria-hidden="true" class="glyph" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 32 30"><path d="M5 26V4m1 1h19l-4 6 4 5H6m3-8h5m-1 5h5M2 26h8"></path></svg><strong>EVAL</strong><b>原生标准评测</b><span>SGLang 推理</span></div></div>
+<div class="timeBox simTime"><svg aria-hidden="true" viewbox="0 0 28 22"><path d="M1 5H8l3 6h13M1 17h7l3-6m8-5 5 5-5 5"></path></svg>模拟时序</div>
+<div class="timeBox realTime"><svg aria-hidden="true" viewbox="0 0 28 22"><path d="M0 11h6l3-7 5 14 4-11 3 4h7"></path></svg>原生时序</div>
+<div aria-label="选择游戏" id="gameOrbit" role="group"></div>
+</div>
+<div class="mapPreview">
+<div class="mapInspect"><img alt="" id="inspectorFrame"/><div class="mapCaption"><b aria-live="polite" id="inspectorName"></b><div class="metaLine"><small>类别</small><span id="genre"></span></div>
+<div class="mapControls">
+<button aria-label="上一个游戏" id="mapPrev">←</button><span id="inspectorNumber"></span><button aria-label="下一个游戏" id="mapNext">→</button></div></div></div>
+<div class="introLabels"><h3>游戏介绍</h3><span>时序影响操作<b id="impact"></b></span></div>
+<p id="playBrief"></p>
+<div id="scoreCard">
+<div class="gameRule"><h3>原生任务分</h3><p id="formulaNative"></p></div>
+<div class="gameRule trainRule"><h3>PPO 奖励</h3><p id="formulaTrain"></p></div>
+<div id="sourceLabel"></div><div id="rawGrid"></div>
+</div>
+</div></div>
+<div class="clockStrip">
+<div class="clockHeading"><h3>从观测到反馈</h3>
+<div class="delayStages"><span>截图与编码</span><i>→</i><span>请求与排队</span><i>→</i><span>模型推理</span><i>→</i><span>按键派发</span><i>→</i><span>反馈首次可见</span></div></div>
+<div class="timingRoutes">
+<div><h4><b>Oracle</b>实测延迟回放</h4><p>先用模型在原生环境中单路实测请求耗时，也可复用已有记录。采集时，Oracle 逐步回放这些延迟，扣除计算和校验已用的时间。</p></div>
+<div><h4><b>RL</b>并发模拟时序</h4><p>参考原生测量，为每款游戏设置截图和决策预算。并发采样时，每局独立推进，训练服务的排队耗时不会直接拉长游戏内的决策时间。</p></div>
+<div><h4><b>Eval</b>原生标准评测</h4><p>浏览器按真实时间运行，模型通过 SGLang 在线推理。在 NVIDIA H20 上，我们按游戏统计模型调用和完整决策周期的 P50 与 P95。</p></div>
+</div></div></section><section class="shell block" id="learning"><div class="label">02　/　PPO TRAINING</div>
+<div class="curveHeading"><h2>多游戏 PPO 联合训练</h2><button disabled="">40+ 游戏联合训练　·　Coming soon</button></div>
+<p class="lead">同一模型在六款游戏上联合训练，每款每轮采样 32 局。六款等权的平均单局奖励从前五轮的 <b>0.2504</b> 升至第 115–119 轮的 <b>0.5835</b>。</p><div class="plotBox">
+<div class="bar"><strong>单局累计奖励均值</strong><span class="mono">前 120 轮　·　每轮 192 局</span></div>
+<div id="curves"></div>
+<div class="plotLayout"><div class="plotMain">
+<div class="plotKey"><span>逐轮均值</span><span>近五轮移动平均</span></div>
+<div id="rewardPlot"></div>
+<label class="scrub">0<input aria-label="查看训练轮次" id="round" max="119" min="0" type="range" value="119"/><span id="roundEnd"></span></label>
+</div>
+<div class="rewardStat"><strong id="metricTitle"></strong><span>第 <em id="whichRound"></em> 轮<b id="roundReward"></b></span><span>第 0–4 轮均值<b id="first5"></b></span><span><em id="endWindow"></em> 轮均值<b id="last5"></b></span><button aria-pressed="false" id="axisToggle">纵轴从零开始</button></div></div>
+<p class="note">横轴为训练轮次。纵轴按当前曲线的范围缩放，可切换为从零开始。</p>
+</div><p class="note">图中是训练奖励。Dino 在后续训练中有所回落。本轮 Tetris 折扣因子为 0.99，后文原生标准评测使用早期实验权重，折扣因子为 0.95，两组结果来自不同实验。</p></section>
 <section class="shell block" id="replay">
-<div class="label">01　/　GAMEPLAY</div>
+<div class="label">03　/　GAMEPLAY</div>
 <div class="bar"><h2>实时游戏实录</h2><div class="reelTools"><div aria-label="实录模型" class="switch" id="reelModel"><button>SFT</button><button class="on">PPO</button></div><button id="reelPlay">暂停全部</button></div></div>
-<p class="lead">下方按原始观测节奏播放。游戏名旁显示最近提交的动作，色条记录每一步的输入。点击任意画面，可在单步回放中查看该动作对应的观测和耗时。</p>
-<div class="catalogBox">
+<p class="lead">切换 SFT 和 PPO，对照同一种子下两种策略的操作节奏。点击任一画面，逐步查看模型看到的截图、返回的动作和提交时间。</p>
+
+<div id="reels"></div>
+<div class="reelFoot"><span><i></i> 按键　 <i></i> wait　 <i></i> 尚未提交</span><span>原生观测序列　·　1× 循环</span></div><div class="catalogBox">
 <div class="bar"><b>游戏目录　<span id="gameCount"></span></b><input aria-label="搜索实录游戏" id="findGame" placeholder="搜索游戏" type="search"/></div>
 <div id="available"></div>
 <div class="pendingHead"><span id="pendingLabel"></span><button aria-controls="pending" aria-expanded="false" id="expandList">展开全部 ↓</button></div>
 <div id="pending"></div>
 </div>
-<div id="reels"></div>
-<div class="reelFoot"><span><i></i> 按键　 <i></i> wait　 <i></i> 尚未提交</span><span>原生观测序列　·　1× 循环</span></div>
 <div class="detailHead" id="detail"><h3>单步决策与输入时序</h3>
 <div class="modelRow"><div aria-label="单步决策模型" class="switch" id="model"><button>SFT</button><button>PPO</button></div><span id="modelNote"></span></div></div>
 <p class="intro">蓝色表示模型请求尚未返回。橙色 <code>wait</code> 是模型选择不按键，绿色表示按键动作。逐步讲解将每次决策展开为 4 秒，时间轴保留实测读数。</p>
@@ -74,47 +119,21 @@
 <div class="scrub"><span id="elapsed"></span><input aria-label="定位决策" id="seek" max="1" min="0" step="1" type="range" value="0"/><span id="length"></span></div>
 <div class="traceBreakdown"><div class="bar"><strong id="traceTitle"></strong><span id="traceTotal"></span></div><div id="traceLine"></div><div id="traceKey"></div></div>
 </div>
-<p class="note">Flappy 的 PPO 实录中，第 47 步到第 48 步相隔 <b>174.26 ms</b>。模型在 79.66 ms 时已返回 <code>wait</code>，浏览器随后用了 90.13 ms 获取下一张截图。剩余约 4.47 ms 用于提交输入及其他处理。<b>取图期间游戏继续运行</b>，下一次推理要等新画面就绪。</p>
-<details><summary>实录来源与时间戳定义</summary><p>每款游戏选取一组相同种子的 SFT 与 PPO 片段。切换模型时按片段相对时间定位，两局的观测、步号和结束时间可能不同。实录用于分析交互过程，评测章节另列早期实验的汇总结果。</p>
-<p>讲解模式分别放慢请求、返回和提交，各阶段时长不成比例。视频按客户端调用起点对齐模型看到的截图，以 25 帧每秒编码，重复显示最近的观测。逐步模式在同一张图上重放调用和回答，切到下一步才换图。每步起点取自 <code>player.predict</code>，客户端耗时包含请求与等待。回答来自模型输出。<code>input_submit</code> 记录的是客户端提交操作的区间，游戏按自己的更新节奏处理输入。浏览器取图对应 <code>screenshot_rpc</code>。条形图按实测毫秒比例绘制，仅在能独立识别取图区间时单列取图耗时。片段最后一步缺少下一步边界时只展示已有事件。</p></details>
-</section>
-<section class="band" id="pipeline"><div class="shell block">
-<div class="label">02　/　TASK INTEGRATION &amp; SFT DATA</div>
-<h2>游戏接入与 Oracle 数据采集</h2>
-<p class="lead">GameAgent 借鉴了 <a class="link" href="https://docs.harborframework.com/tasks/overview" rel="noopener" target="_blank">Harbor 的任务包设计 ↗</a>，把每款游戏的目标、环境接口和评分规则放在一起。接入新游戏时，开发者实现游戏特有的取图、输入和终局验证逻辑，采集、训练和评测可以复用同一套任务接口。</p>
-<div class="flow">
-<div class="flowHeader"><b>GameAgent</b><span>游戏任务接口</span><span class="mono">TASK PACKAGE</span></div>
-<div class="foundation"><div><b>任务定义</b><span>目标 · 种子 · 时间限制</span></div><div><b>环境适配</b><span>启动 · 观测 · 输入</span></div><div><b>结果验证</b><span>终局状态 · 评分规则</span></div></div>
-<svg aria-hidden="true" class="branches" preserveaspectratio="none" viewbox="0 0 900 56"><path d="M450 0V8Q450 26 430 26H170Q150 26 150 42V55M450 0V55M450 0V8Q450 26 470 26H730Q750 26 750 42V55" fill="none" stroke="#929eb9" stroke-width="2"></path><path d="M143 46L150 55L157 46M443 46L450 55L457 46M743 46L750 55L757 46" fill="none" stroke="#929eb9" stroke-width="2"></path></svg>
-<div id="routes">
-<button class="on"><span>SFT</span><strong>Oracle 采集</strong><em>观测与动作配对</em></button>
-<button><span>RL</span><strong>联合训练</strong><em>模拟时序</em></button>
-<button><span>EVAL</span><strong>浏览器评测</strong><em>原生时序</em></button>
+<p class="note"><b>模型返回后，取图还需要时间。</b> Flappy 的 PPO 实录中，第 47 步到第 48 步相隔 174.26 ms。其中模型用了 79.66 ms 返回 <code>wait</code>，下一张截图用了 90.13 ms，提交和其他处理约占 4.47 ms。</p>
+<article aria-labelledby="recording-notes-title" class="fold" id="recording-notes"><h3 class="previewTitle" id="recording-notes-title">实录来源与时间戳定义</h3>
+<div class="foldBody" id="recording-notes-body"><p class="thesis">逐步讲解放慢了画面。判断每一步用了多久，请看时间轴上的毫秒读数。</p><dl class="keyPoints"><div><dt>实录来源</dt><dd>每款游戏各选一局 SFT 和一局 PPO，两局使用相同种子。切换时按片段已播放的时间定位，步号、画面和结束时刻可能不同。多局成绩见原生标准评测。</dd></div><div><dt>画面更新</dt><dd>每次调用开始时，视频显示模型看到的截图，并以 25 帧／秒重复显示，直到下一次观测。逐步讲解会拉长各阶段，画面停留时长不代表真实耗时。</dd></div><div data-more=""><dt>模型调用</dt><dd>每步从客户端调用 <code>player.predict</code> 开始，耗时包括请求和等待。回放中的回答取自模型输出。</dd></div><div data-more=""><dt>输入提交</dt><dd><code>input_submit</code> 记录客户端提交操作的时间段。游戏要等到后续更新才能处理输入。</dd></div><div data-more=""><dt>浏览器取图</dt><dd><code>screenshot_rpc</code> 记录取图耗时。能单独识别时，时间轴才按比例画出这一段。末步缺少下一次调用记录时，仅显示已知事件。</dd></div></dl></div><button aria-controls="recording-notes-body" aria-describedby="recording-notes-title" class="moreToggle" hidden="" type="button"><span>View more</span><svg aria-hidden="true" viewbox="0 0 16 16"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"></path></svg></button></article>
+</section><section class="band" id="native"><div class="shell block">
+<div class="label">04　/　PROBLEM FORMULATION</div>
+<h2>原生时序与动作反馈</h2>
+<p class="lead"><b>下一张观测可能早于上一次按键生效。</b> 模型根据已截取的画面选择动作。推理期间游戏仍在更新，返回的按键还要排队等待派发。</p><p class="linkpaper"><a href="https://arxiv.org/abs/2604.07429" rel="noopener" target="_blank">GameWorld ↗</a> 讨论了如何统一浏览器中的操作和结果核验。在实时训练里，我们还需要描述动作何时生效、模型何时能看见反馈。</p><div class="story">
+<div class="bar"><strong>一次决策中的三个关键事件</strong><span class="mono">DINO　/　原生观测示例</span></div>
+<div class="frames">
+<div><div class="storyPic"><img alt="跳跃前的恐龙" id="frameBefore"/></div><h3><i>F<sub>k</sub></i> 当前观测</h3><p>k 是决策序号。模型看到的是为第 k 次决策截取的画面。图像送出后保持不变，游戏里的障碍仍在靠近。</p></div>
+<div><div class="storyPic actionPic"><kbd>↑</kbd><span>Up</span></div><h3><i>A<sub>k</sub></i> 本次动作</h3><p>模型根据这张图选择起跳。客户端将按键提交到队列，游戏在后续更新中处理它。</p></div>
+<div><div class="storyPic"><img alt="下一次观测中恐龙仍在地面" id="frameAfter"/></div><h3><i>F<sub>k+1</sub></i> 下一次观测</h3><p>第 k+1 次决策用的新截图取自 +100 ms，早于 +121 ms 的按键派发，所以恐龙还在地面。</p></div>
 </div>
-<div id="flowDetail"><div id="flowSteps"></div><p id="flowText"></p></div>
-</div>
-<div class="prose">
-<h3>从 Oracle 轨迹构建 SFT 样本</h3>
-<p>Oracle 是为具体游戏编写的参考策略。它可以读取游戏内部状态来选择动作。采集器同时保存模型在这一刻能看到的画面和 Prompt，将 Oracle 动作编码成训练标签。游戏内部状态只用于决策和核验。</p>
-<p>新一批采集按原生评测记录的请求耗时依次提交动作，扣除 Oracle 计算和标签校验已经用掉的时间。随后，采集器用模型的动作解析器读回标签，检查按键组合、持续时间和已预约的动作，并核对游戏的输入回执。</p>
-<p>当前 SFT 数据快照覆盖 <b class="ink">31 款游戏、1,102,899 条训练决策</b>，另有 47,679 条验证决策。每条样本对应一次决策，一局可以贡献多条。<b>更多游戏的数据仍在采集和核验中。</b></p>
-</div>
-<div class="instrument" id="examples">
-<div class="bar"><strong>训练样本与 Prompt</strong><span class="mono">SFT　/　TRAIN</span></div>
-<div class="promptMenu"><div class="bar"><span id="promptCount"></span><input aria-label="按游戏名搜索训练样本" id="findPrompt" placeholder="搜索训练样本" type="search"/></div><div aria-label="查看游戏样本" id="promptGames"></div></div>
-<div id="sampleHead"></div><div class="exampleGrid">
-<div><div class="exampleFrame" id="exampleFrames"></div><div id="framePicker"></div><div class="targetBar"><span>目标动作</span><kbd id="target"></kbd></div></div>
-<div><div class="exampleHeader"><b>User Prompt</b><span id="order"></span></div><pre id="question" lang="en"></pre></div>
-</div>
-<details id="sys"><summary>System Prompt</summary><pre id="systemText" lang="en"></pre></details>
-</div>
-<p class="note">图片、消息和目标动作来自同一条训练样本。扫雷和 Wordle 仅展示目标回复中的动作字段。Flappy 输出单个按键，OvO 还要给出按键组合和生效区间。切换游戏可以对照不同的动作协议。</p>
-</div></section>
-<section class="band" id="native"><div class="shell block">
-<div class="label">03　/　NATIVE TIMING</div>
-<h2>原生时序<span class="qual">浏览器测试环境</span></h2>
-<p class="lead">评测在真实运行的浏览器中进行。游戏按自己的时钟更新，模型推理、输入排队和截图期间都不暂停。我们分别记录<b class="ink">画面取样</b>、<b class="orange">按键派发</b>和下一次观测的时间，判断模型在哪一次观测中能看到动作反馈。</p>
-<p class="intro">下面两次 SFT 调用都用了约 75 ms。Dino 的第二张图早于按键派发，Flappy 的第二张图已经记录到扇翅效果。</p>
+<p class="storyNote">两个观测之间可能渲染了多帧。这个例子中，直到 +202 ms 的第三次观测才看见起跳。</p></div>
+<p class="intro"><b>两次调用都用了约 75 ms，下一张图却记录了不同阶段。</b> Dino 仍在地面，Flappy 已经扇翅。拖动时间轴，对照取图和派发时刻。</p>
 <div class="instrument">
 <div class="bar"><strong>原生事件回放 · 毫秒</strong><div class="tabs" id="snap"><button>初始画面</button><button>下一张</button><button>再下一张</button></div></div>
 <div id="lanes"></div>
@@ -122,57 +141,33 @@
 <div class="legend"><span>●　观测图像</span><span class="orange">◆　输入派发</span><span>虚线　当前时刻</span></div>
 </div>
 <p class="note">同一 SFT 模型的两局原生实录。各以首张图的画面时刻为零。Dino 读取游戏帧参考时间，Flappy 根据管道位移估算画面时间。拖动时保留最近一次观测，不在两图之间生成新画面。</p>
-<div class="two"><article><h3>Dino · 观测早于按键派发</h3><p>Dino 第 40 步返回 Up。到了 +100 ms，跳键刚入队，下一张观测已经读到了仍在地面的恐龙。到 +121 ms，游戏才从队列取出按键。三张观测里，首次看见离地是在 +202 ms。这时若只检查相邻两张图，就可能把正常延迟误判为按键丢失。</p></article><article><h3>Flappy · 取样晚于按键派发</h3><p>Flappy 约在 +130 ms 入队，+133 ms 就发出了截图请求。扇翅约在 +135 ms 执行，截图记录的画面却在约 +187 ms。中间留出了约 52 ms 的游戏时间。要判断画面里能否看见效果，关键在于画面何时形成。</p></article></div>
-</div></section>
-<section class="shell block" id="sim">
-<div class="label">04　/　SIMULATED TIMING</div>
-<h2>模拟时序<span class="qual">高并发训练环境</span></h2>
-<p class="lead">训练时，上百局游戏可以同时向同一个推理集群请求动作。假设恐龙前方出现了仙人掌，模型平时需要 80 ms 决定起跳。这次排队多花了 105 ms。如果游戏照常运行 185 ms，恐龙可能已经撞上障碍。如果截图后立即暂停游戏，恐龙又能在看到障碍的瞬间起跳。</p>
-<p class="lead"><b>我们希望并发数改变采样速度，同时保留玩家在原生浏览器里面对的反应时间。</b>为此，先测量每款游戏的截图、决策和输入时序，再让每局模拟器按自己的时间预算推进。</p>
-<div class="story">
-<div class="bar"><strong>一次决策中的三个关键事件</strong><span class="mono">DINO　/　原生观测示例</span></div>
-<div class="frames">
-<div><div class="storyPic"><img alt="跳跃前的恐龙" id="frameBefore"/></div><h3><i>F<sub>k</sub></i> 当前观测</h3><p>k 是决策序号。模型看到的是为第 k 次决策截取的画面。图像送出后保持不变，游戏里的障碍仍在靠近。</p></div>
-<div><div class="storyPic actionPic"><kbd>↑</kbd><span>Up</span></div><h3><i>A<sub>k</sub></i> 本次动作</h3><p>模型根据这张图选择起跳。客户端将按键提交到队列，游戏在后续更新中处理它。</p></div>
-<div><div class="storyPic"><img alt="下一次观测中恐龙仍在地面" id="frameAfter"/></div><h3><i>F<sub>k+1</sub></i> 下一次观测</h3><p>第 k+1 次决策用的新截图取自 +100 ms，早于 +121 ms 的按键派发，所以恐龙还在地面。</p></div>
-</div>
-<p class="storyNote">两个观测之间可能渲染了多帧。这个例子中，直到 +202 ms 的第三次观测才看见起跳。</p></div>
-<div class="prose"><h3>并行执行推理与游戏更新</h3>
-<ol class="steps">
-<li><b>固定当前画面。</b>截图交给模型后，本次请求只能使用这张图和此前的上下文。</li>
-<li><b>同时推进两个过程。</b><span class="swatch wallTime">推理服务</span>按实际负载生成动作。<span class="swatch gameTime">模拟器</span>按预先抽取的决策预算推进，期间只执行此前提交的输入。</li>
-<li><b>等待两边都完成。</b>模型先返回，就暂存动作。模拟器先完成，就暂停游戏时钟。<span class="swatch joinTime">两边都就绪时才提交新动作。</span></li>
-</ol>
-<p>拖动下图的请求耗时，观察排队时间如何改变提交时刻。示例固定 80 ms 的游戏内决策预算，实际训练会在标定值附近随机采样。</p></div>
+<article aria-labelledby="dispatch-examples-title" class="fold" id="dispatch-examples"><h3 class="previewTitle" id="dispatch-examples-title">对照两个游戏中的按键派发与反馈</h3><div class="foldBody" id="dispatch-examples-body"><p class="previewLead">Dino 在下一张图取样后才派发跳键。Flappy 的扇翅在下一张图取样前已经生效。</p><div class="two" data-more=""><article><h3>Dino · 观测早于按键派发</h3><p><b>+100 ms</b> 时跳键刚入队，第二张图已经取好。游戏在 <b>+121 ms</b> 派发按键，直到 <b>+202 ms</b> 的第三张图才看见离地。只看前两张图，容易把延迟误判为漏发。</p></article><article><h3>Flappy · 取样晚于按键派发</h3><p>约 <b>+133 ms</b> 发出截图请求，约 <b>+135 ms</b> 执行扇翅。画面实际取样约在 <b>+187 ms</b>，这时动作已经生效约 52 ms。</p></article></div></div><button aria-controls="dispatch-examples-body" aria-describedby="dispatch-examples-title" class="moreToggle" hidden="" type="button"><span>View more</span><svg aria-hidden="true" viewbox="0 0 16 16"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"></path></svg></button></article>
+</div></section><section class="shell block" id="sim">
+<div class="label">05　/　TIMING ALIGNMENT</div>
+<h2>并行采样中的延迟对齐</h2><div class="problemBrief"><p class="thesis">并发数可以改变采样速度，但模型在游戏里能用来反应的时间应尽量保持一致。</p><dl class="keyPoints problem"><div><dt>存在问题</dt><dd>假设原生决策耗时 <b>80 ms</b>，训练时排队让请求耗时达到 <b>185 ms</b>。按实际耗时推进，游戏会多走 105 ms。若在推理期间暂停游戏，模型在游戏里的反应时间又会缩短到接近零。</dd></div><div><dt>解决方法</dt><dd>先在原生环境测量取图、推理和输入派发的耗时，再为每局独立抽取时间预算。模拟器按预算推进，服务端额外排队不会让游戏多走。</dd></div><div><dt>验证标准</dt><dd>对照同一种子的回放，检查<b>画面何时取样、动作何时生效、反馈何时首次可见</b>。最后回到原生浏览器，检验训练收益能否保留。</dd></div></dl></div>
+
+
+
+<div class="prose"><h3>并行执行推理与游戏更新</h3><p class="thesis">模型返回动作、模拟器走完决策预算后，客户端才提交这次操作。</p><ol class="stepFlow"><li><b>固定观测</b><p>本次推理只使用已截取的画面和此前的上下文。游戏仍可继续更新。</p></li><li><b>并行推进</b><p><span class="swatch wallTime">推理服务</span>生成新动作。<span class="swatch gameTime">模拟器</span>按预算推进，期间只执行已提交的输入。</p></li><li><b>同步提交</b><p>模型先返回就暂存动作，模拟器先完成就暂停游戏时钟。两边都完成后才提交动作。</p></li></ol><p class="hint">拖动下方滑块改变请求耗时。示例把游戏内决策预算固定为 80 ms，实际训练在标定值附近采样。</p></div>
 <div class="diagram">
 <div class="bar"><strong>并发负载与游戏时间</strong><span class="mono">FLAPPY　/　固定 80 ms 决策预算</span></div>
 <div id="parallel"></div>
 <label class="clockCtrl">请求耗时 <input id="wallms" max="300" min="30" step="5" type="range" value="185"/><b class="mono" id="reqms"></b></label>
 <p id="explain"></p>
 </div>
-<div class="prose">
-<h3>截图也会消耗游戏时间</h3>
-<p>以 Flappy 的配置中心值为例。一次截图共需 100 ms，浏览器在第 55 ms 取样。从这张图被取出的时刻算起，还需 45 ms 传回图像。再经过 80 ms 决策，扇翅动作于 <b class="ink">+125 ms</b> 提交。下一张图取样前还会推进 55 ms，因此两次观测间隔为 <b class="ink">180 ms</b>。</p>
-<p>切换到 Dino，跳键在 +97 ms 入队，下一张图也在 +97 ms 取样。这就解释了为什么同样是 80 ms 的决策预算，两个游戏的下一张图可能呈现不同的动作反馈。</p>
-</div>
-<div class="diagram" id="budget">
+<article aria-labelledby="capture-budget-title" class="fold" id="capture-budget"><h3 class="previewTitle" id="capture-budget-title">截图预算与动作反馈</h3><div class="foldBody" id="capture-budget-body"><div class="prose"><p class="thesis">同样给模型 80 ms，下一张图能否看到动作，还取决于浏览器何时取样。</p><dl class="keyPoints"><div><dt>Flappy</dt><dd>一次截图耗时 100 ms，第 55 ms 取样。以取样时刻为零，图像回传还需 45 ms。加上 80 ms 决策，动作在 <b>+125 ms</b> 提交。再过 55 ms，下一张图在 <b>+180 ms</b> 取样。</dd></div><div><dt>Dino</dt><dd>图像回传 10 ms，决策 80 ms，再等 7 ms 满足跳跃的提交下限。按键入队和下一张图取样都在 <b>+97 ms</b>，这张图还看不到起跳。</dd></div></dl></div><div class="diagram" data-more="" id="budget">
 <div class="bar"><strong>当前画面 → 提交动作 → 下一张画面</strong><div class="tabs" id="games"></div></div>
 <div id="budgetDraw"></div>
 <div class="clockCtrl"><label for="pms">决策预算</label><input id="pms" step="1" type="range"/><b class="mono" id="predms"></b></div>
 <p id="budgetText"></p>
-</div>
-<div class="prose">
-<h3>模拟器校准与轨迹复现</h3>
-<p>我们用两种回放找误差。第一遍关掉模型，原样重放按键，检查游戏本身走到哪里。第二遍让模型重新看图作答，找到画面或动作第一次分叉的位置。前者能隔离物理和渲染时序，后者才把新画面引起的策略变化算进来。</p>
-<p><b>Flappy 的误差只有 0.4 毫秒，却会逐步累积。</b> 管道按经过的时间移动，小鸟按物理更新次数运动。旧模拟每 16 毫秒更新一次小鸟，73 局原生轨迹估出的平均间隔约为 16.4 毫秒。按这两个周期推算，经过 4.1 秒，小鸟就差了约 6 次更新。我们选取的 8 个正分种子在旧模拟中重放全是零分。修正周期后，8 个正分种子和 2 个零分对照都复现了原过管数。让模型重新决策时，成绩仍有波动。</p>
-</div>
-<div class="diagram" id="blockers">
+</div></div><button aria-controls="capture-budget-body" aria-describedby="capture-budget-title" class="moreToggle" hidden="" type="button"><span>View more</span><svg aria-hidden="true" viewbox="0 0 16 16"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"></path></svg></button></article>
+
+<article aria-labelledby="calibration-title" class="fold" id="calibration"><h3 class="previewTitle" id="calibration-title">模拟器校准与轨迹复现</h3><div class="foldBody" id="calibration-body"><div class="prose"><p class="thesis">先检查相同按键能否复现轨迹，再让模型重新决策，定位第一次分叉。</p><dl class="keyPoints"><div><dt>固定按键</dt><dd>关闭模型，按原时刻重放按键。Flappy 的管道按时间移动，小鸟按物理更新次数运动。73 局原生轨迹估出的更新间隔约为 <b>16.4 ms</b>，旧模拟用的是 <b>16 ms</b>。经过 4.1 秒，模拟器会多更新约 6 次。</dd></div><div><dt>校准结果</dt><dd>选取的 8 个原生正分种子在旧模拟中全部得零分。修正周期后，8 个正分种子和 2 个零分对照都复现了原过管数。</dd></div><div data-more=""><dt>重新决策</dt><dd>让模型读取新画面并作答，逐步比较观测和动作。微小的时序差异仍可能改变后续决策，整局成绩也会波动。</dd></div></dl></div><div class="diagram" data-more="" id="blockers">
 <div class="bar"><strong>输入派发到游戏处理的延迟</strong><span class="mono">TEMPLE RUN　/　4 次局部测量</span></div>
 <div class="legend"><span class="ink">■　原生浏览器</span><span>■　模拟推进</span><span>从派发到游戏消费输入，单位为毫秒</span></div>
 <div id="stalls"></div>
-<p>原生浏览器派发按键后会同步编码截图。即使按键已经到达，游戏更新也可能被编码阻塞。把同样长的时间全部用于推进游戏，输入就可能提前被消费。上面四次按键展示了这个差异，样本不足以估计它对整局分数的贡献。</p>
-</div>
-<div class="theory">
+<p><b>输入到达后，截图编码仍可能阻塞游戏更新。</b> Temple Run 的模拟器若把编码时间全部用来推进游戏，就可能提前处理输入。图中只有四次按键，无法据此估计整局分数的变化。</p>
+</div><div class="theory" data-more="">
 <div class="label">TIMING MODEL</div><h3>从观测到提交，再到下一次观测</h3>
 <p>对于取样位置按比例确定、输入与截图分开提交的游戏，可以把一次决策周期拆成两段。</p>
 <div class="eqPair">
@@ -180,77 +175,70 @@
 <div><small>02　提交动作 → 下一次观测</small><img alt="\Delta_{\rm after}=R_k+\alpha_{k+1}C_{k+1}" class="math" src="../assets/math/eq-02.svg" style="width:244.07999999999998px"/><p>先满足本轮最短周期，再推进到下一次截图的取样点。</p></div>
 </div>
 <div class="eqTerms"><span><i>C</i> 截图总预算</span><span><i>α</i> 取样前的预算比例</span><span><i>P</i> 决策预算</span><span><i>L</i> 提交前补时</span><span><i>R</i> 提交后补时</span></div>
-<details><summary>其他游戏的取图方式</summary><p>Cubefield 等待下一次渲染回调。若回调等待超过截图预算，实际取图耗时以等待时长为准。Temple Run 把输入提交与取图放在同一次调用内，保留原有执行顺序。2048 和 Wordle 等当前回合结算完成后再观测。</p></details>
-</div>
+<div class="supplement"><h4>其他游戏的取图方式</h4><dl class="keyPoints"><div><dt>Cubefield</dt><dd>等待下一次渲染回调。如果等待超过截图预算，就按实际等待时长计时。</dd></div><div><dt>Temple Run</dt><dd>同一次调用先提交输入再取图。模拟时保留原有的执行顺序。</dd></div><div><dt>2048 和 Wordle</dt><dd>先等当前回合结算完成，再读取下一张观测。</dd></div></dl></div>
+</div></div><button aria-controls="calibration-body" aria-describedby="calibration-title" class="moreToggle" hidden="" type="button"><span>View more</span><svg aria-hidden="true" viewbox="0 0 16 16"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"></path></svg></button></article>
+
+
 </section>
-<section class="band" id="test"><div class="shell block">
-<div class="label">05　/　LATENCY SENSITIVITY</div><h2>延迟敏感性与训练时的随机扰动</h2>
-<p class="lead">Cubefield 要求玩家在高速移动中绕开方块。固定 PPO 模型、50 个地图种子和 15 万分的目标，只切换模拟截图预算的配置。在 20 ± 5 ms 下，47 局达标。改为 30 ± 10 ms 后，达标数降至 20 局。这里的 ± 表示每个周期预算的随机采样范围。</p>
-<div class="instrument">
-<div class="bar"><strong>每格一个种子</strong><div class="tabs" id="cubeModes"><button class="on">20 ± 5 ms</button><button>30 ± 10 ms</button></div></div>
-<div id="field"><div><b id="pass"></b><span>局达标</span><p id="mean"></p></div><div id="seeds"></div></div>
-<div class="legend"><span class="ink">■　达标</span><span>□　未达标</span><span>选择任一格查看对应种子</span></div>
-<div id="seedinfo"></div></div>
-<div class="two"><article><h3>密集路段的观测周期</h3><p>在 64,000 到 69,000 分的密集路段，两种模拟设置的平均观测周期分别是 179.88 和 189.94 ms。相同模型在浏览器中每卡并行两局时为 198.82 ms。第二组更接近实测，仍然偏短。到达密集路段的局数也不同，这个比较用于定位差异。</p></article><article><h3>配对结果与局限</h3><p>把截图预算从 20 ± 5 调到 30 ± 10 ms，30 个种子分数下降，19 个持平，1 个上升。任务均分差为 −0.3043，配对 95% 区间为 [−0.382, −0.227]。中心和波动范围同时变化，无法分离二者贡献。关卡生成和视觉效果可能共同消耗随机数，相同种子也不能保证每个障碍都相同。</p></article></div>
-<aside class="insight"><h3>不同硬件上的延迟泛化</h3>
-<p>后续六游戏训练在 Cubefield 中每个周期从 <b>20–40 ms</b> 均匀抽取截图预算，决策预算也在 <b>160 ± 15 ms</b> 内波动。这样策略可以接触多种操作窗口。上面的实验同时改变了截图预算的中心和范围，无法单独衡量随机扰动带来的收益。</p>
-<p>换 GPU 后，首先要复测截图、推理和输入派发的延迟分布，再用相同种子比较原生成绩。换模型还会改变动作选择，需要单独对照。跨硬件和跨模型的泛化程度仍待验证。</p></aside>
+<section class="dataSection" id="pipeline"><div class="shell block">
+<div class="label">06　/　HARNESS &amp; DATA</div>
+<h2>从游戏接口到 SFT 数据</h2>
+<p class="lead"><b>同一份任务定义贯穿采集、训练和评测。</b> 我们借鉴 <a class="link" href="https://docs.harborframework.com/tasks/overview">Harbor 的任务结构 ↗</a>，把目标、观测、动作和终局验证封装进任务包。接入一款新游戏时，这些接口只需实现一次。</p>
+<div class="flow">
+<div class="flowHeader"><b>GameAgent</b><span>游戏任务接口</span><span class="mono">TASK PACKAGE</span></div>
+<div class="foundation"><div><b>任务定义</b><span>目标 · 种子 · 时间限制</span></div><div><b>环境适配</b><span>启动 · 观测 · 输入</span></div><div><b>结果验证</b><span>终局状态 · 评分规则</span></div></div>
+<svg aria-hidden="true" class="branches" preserveaspectratio="none" viewbox="0 0 900 56"><path d="M450 0V8Q450 26 430 26H170Q150 26 150 42V55M450 0V55M450 0V8Q450 26 470 26H730Q750 26 750 42V55" fill="none" stroke="#929eb9" stroke-width="2"></path><path d="M143 46L150 55L157 46M443 46L450 55L457 46M743 46L750 55L757 46" fill="none" stroke="#929eb9" stroke-width="2"></path></svg>
+<div id="routes">
+<button class="on"><span>SFT</span><strong>Oracle 采集</strong><em>延迟回放 · 原生校验</em></button>
+<button><span>RL</span><strong>联合训练</strong><em>并发模拟时序</em></button>
+<button><span>EVAL</span><strong>原生标准评测</strong><em>原生时序</em></button>
+</div>
+<div id="flowDetail"><div id="flowSteps"></div><p id="flowText"></p></div>
+</div>
+<div class="prose"><h3>从 Oracle 轨迹构建 SFT 样本</h3><p class="thesis">一条 SFT 样本把模型当时看到的画面和 Prompt，与 Oracle 在同一次决策中选出的动作配对。</p><dl class="keyPoints"><div><dt>选择动作</dt><dd>Oracle 是针对游戏编写的参考策略。它能读取游戏内部状态来选择动作，模型只接收画面和提示。</dd></div><div><dt>回放延迟</dt><dd>新一批采集沿用单路原生标准评测中的请求耗时。记录不足时先运行模型补测。假设一次请求耗时 80 ms，计算和校验用去 12 ms，采集器就再等 <b>68 ms</b>。超时则记录超出量。</dd></div><div><dt>核对输入</dt><dd>用模型的解析器读回动作标签，核对按键、持续时间和待执行输入。再检查执行配置、原生派发回执和终局评分，确认动作在游戏中如何执行。</dd></div><div id="coverage"><dt>统计覆盖</dt><dd>一局会产生多次决策。比较游戏之间的采集覆盖时，同时看独立对局数、每局保留的决策数和动作种类。</dd></div></dl></div>
+<div class="instrument" id="examples">
+<div class="bar"><strong>训练样本与 Prompt</strong><span class="mono">SFT　/　TRAIN</span></div>
+<div class="promptMenu"><div class="bar"><span id="promptCount"></span><input aria-label="按游戏名搜索训练样本" id="findPrompt" placeholder="搜索训练样本" type="search"/></div><div aria-label="查看游戏样本" id="promptGames"></div></div>
+<div id="sampleHead"></div><div class="exampleGrid">
+<div><div class="exampleFrame" id="exampleFrames"></div><div id="framePicker"></div><div class="targetBar"><span>目标动作</span><kbd id="target"></kbd></div></div>
+<div><div class="exampleHeader"><b>User Prompt</b><span id="order"></span></div><pre id="question" lang="en"></pre></div>
+</div>
+<article aria-labelledby="sys-title" class="fold systemFold" id="sys"><h3 class="previewTitle" id="sys-title">System Prompt</h3><div class="foldBody" id="sys-body"><pre id="systemText" lang="en"></pre></div><button aria-controls="sys-body" aria-describedby="sys-title" class="moreToggle" hidden="" type="button"><span>View more</span><svg aria-hidden="true" viewbox="0 0 16 16"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"></path></svg></button></article>
+</div>
+<p class="note">每个示例都展示同一次决策的观测、提示和目标动作。对包含多个字段的回复，仅展示动作部分。切换游戏可对照单次按键、组合键和按时间区间执行的操作。</p>
 </div></section>
-<section class="shell block" id="training">
-<div class="label">06　/　MULTI-GAME PPO</div>
-<h2>多游戏 PPO 联合训练</h2>
-<div class="soon"><b>COMING SOON</b><strong>40+ 款游戏大规模联合训练</strong><span>数据采集与核验进行中</span></div>
-<p class="lead">以下曲线来自六款游戏的联合训练。每轮每款游戏采样 32 局，合计 192 局。GameAgent 保存画面和输入回执，SlimeCUA 将动作、回答词元的采样概率与进度变化对齐。PPO 更新策略和价值模型，供下一轮采样使用。</p>
-<div class="plotBox">
-<div class="bar"><strong>单局累计奖励均值</strong><span class="mono">前 120 轮　·　每轮 192 局</span></div>
-<div id="curves"></div>
-<div class="plotLayout"><div class="plotMain">
-<div class="plotKey"><span>逐轮均值</span><span>近五轮移动平均</span></div>
-<div id="rewardPlot"></div>
-<label class="scrub">0<input aria-label="查看训练轮次" id="round" max="119" min="0" type="range" value="119"/><span id="roundEnd"></span></label>
-</div>
-<div class="rewardStat"><strong id="metricTitle"></strong><span>第 <em id="whichRound"></em> 轮<b id="roundReward"></b></span><span>第 0–4 轮均值<b id="first5"></b></span><span><em id="endWindow"></em> 轮均值<b id="last5"></b></span><button aria-pressed="false" id="axisToggle">纵轴从零开始</button></div></div>
-<p class="note">横轴为第 0–119 轮，纵轴按所选曲线的数值范围缩放。六款等权曲线先在每款游戏内求均值，再对游戏取平均。</p>
-</div>
-<p class="note">图中展示训练前段，Dino 的奖励在后续训练中有所回落。训练奖励与原生任务分的定义不同。此处 Tetris 的折扣因子为 0.99，后文原生评测采用较早实验的权重，当时为 0.95。</p>
-<div class="diagram" id="rewards">
-<div class="bar"><strong>逐动作奖励与原生评分</strong><div aria-label="奖励规则分组" class="tabs" id="rewardGroups"><button>曲线中的六款</button><button>新增六款</button><button>其他任务</button></div></div>
-<p>训练时，每次有效提交都记录一次游戏进度。相邻两次记录的差值乘以奖励系数，就是这一步的奖励。最后一步用终局进度结算。</p>
+
+
+
+<section class="shell block trainSection" id="training">
+<div class="label">07　/　MULTI-GAME PPO</div>
+<h2>多游戏 PPO 的奖励与更新</h2>
+
+<p class="lead"><b>每一步的奖励取决于两次提交之间的进度变化。</b> GameAgent 保存观测和输入回执，SlimeCUA 将动作与生成它的回答词元及采样概率对齐。PPO 再用这些记录更新共享策略和价值模型。</p>
+
+
+<article aria-labelledby="rewards-details-title" class="fold" id="rewards-details"><h3 class="previewTitle" id="rewards-details-title">逐游戏奖励表 · 训练进度与原生评分</h3><div class="foldBody" id="rewards-details-body"><div class="diagram" id="rewards">
+
+<p>每步奖励等于相邻两次有效提交之间的进度差乘以奖励系数，末步用终局进度结算。表中未特别注明的比例上限为 1。</p>
 <table aria-label="游戏训练进度与原生任务评分" id="rewardRules">
 <thead><tr><th scope="col">游戏</th><th scope="col">PPO 训练进度</th><th scope="col">原生任务分</th></tr></thead>
 <tbody>
-<tr><th scope="row">Flappy</th><td>过管数 ÷ 10</td><td>最高过管数 ÷ 10</td></tr>
-<tr><th scope="row">Temple Run</th><td>游戏分数 ÷ 20,000</td><td>游戏分数 ÷ 20,000，另验时序与停止原因</td></tr>
-<tr><th scope="row">Dino</th><td>游戏分数 ÷ 1,000</td><td>历史最高分 ÷ 1,000</td></tr>
-<tr><th scope="row">Tetris</th><td>消行数 ÷ 60</td><td>消行数 ÷ 60</td></tr>
-<tr><th scope="row">Pac-Man</th><td>游戏分数 ÷ 6,000</td><td>单命最高分 ÷ 6,000</td></tr>
-<tr><th scope="row">Cubefield</th><td>游戏分数 ÷ 150,000</td><td>游戏分数 ÷ 150,000</td></tr>
-</tbody>
-<tbody hidden="">
-<tr><th scope="row">Snake</th><td>苹果数 ÷ 20</td><td>最多苹果数 ÷ 20</td></tr>
-<tr><th scope="row">Breakout</th><td>接球数 ÷ 20，可超过 1</td><td>清空砖块并获胜得 1 分</td></tr>
-<tr><th scope="row">Gold Miner</th><td>最高收入 ÷ 本局目标</td><td>最高收入 ÷ 本局目标，获胜记满分</td></tr>
-<tr><th scope="row">Whack-a-Mole</th><td>净命中 ÷ 20，可超过 1，误击炸弹扣分</td><td>首回合净命中 ÷ 20，限制在 0–1，未完成记 0</td></tr>
-<tr><th scope="row">Doodle Jump</th><td>游戏分数 ÷ 1,000，可超过 1</td><td>达到目标分、存活且按目标结束得 1 分</td></tr>
-<tr><th scope="row">Mario</th><td>存活时最远横坐标 ÷ 6,320</td><td>最高进度 ÷ 100，抓旗记满分</td></tr>
-</tbody>
-<tbody hidden="">
-<tr><th scope="row">2048</th><td>累计合并分 ÷ 1,024，可超过 1</td><td>最大方块或分数达到题目目标得 1 分</td></tr>
-<tr><th scope="row">Wordle</th><td>（最佳单行绿格数 + 猜中时剩余次数）÷ 10</td><td>猜中指定词得 1 分</td></tr>
-<tr><th scope="row">扫雷</th><td>存活时安全格纪录 ÷ 安全格总数，或净正确旗数纪录 ÷ 总雷数</td><td>按题目要求，安全翻格或正确插旗达标得 1 分</td></tr>
-<tr><th scope="row">Astray</th><td>缩短到出口的最短路程，最多 0.5，通关加用时奖励</td><td>走出迷宫得 1 分</td></tr>
-<tr><th scope="row">Vex 3</th><td>（最高检查点数 + 是否触发出口）÷（检查点总数 + 1）</td><td>最高检查点数 ÷ 目标数，部分任务另要求到达出口</td></tr>
-<tr><th scope="row">OvO</th><td>接近出口或金币，最多 0.5，完成目标加用时奖励</td><td>按题目要求，晋级或收币成功得 1 分</td></tr>
-</tbody>
+
+
+
+
+
+
+<tr><th scope="row">2048</th><td>累计合并分 ÷ 1,024，可超过 1</td><td>最大方块或分数达到题目目标得 1 分</td></tr><tr><th scope="row">Astray</th><td>缩短到出口的最短路程，最多 0.5，通关加用时奖励</td><td>走出迷宫得 1 分</td></tr><tr><th scope="row">Breakout</th><td>接球数 ÷ 20，可超过 1</td><td>清空砖块并获胜得 1 分</td></tr><tr><th scope="row">Cubefield</th><td>游戏分数 ÷ 150,000</td><td>游戏分数 ÷ 150,000</td></tr><tr data-more=""><th scope="row">Dino</th><td>游戏分数 ÷ 1,000</td><td>历史最高分 ÷ 1,000</td></tr><tr data-more=""><th scope="row">Doodle Jump</th><td>游戏分数 ÷ 1,000，可超过 1</td><td>达到目标分、存活且按目标结束得 1 分</td></tr><tr data-more=""><th scope="row">Flappy</th><td>过管数 ÷ 10</td><td>最高过管数 ÷ 10</td></tr><tr data-more=""><th scope="row">Gold Miner</th><td>最高收入 ÷ 本局目标</td><td>最高收入 ÷ 本局目标，获胜记满分</td></tr><tr data-more=""><th scope="row">Mario</th><td>存活时最远横坐标 ÷ 6,320</td><td>最高进度 ÷ 100，抓旗记满分</td></tr><tr data-more=""><th scope="row">扫雷</th><td>存活时安全格纪录 ÷ 安全格总数，或净正确旗数纪录 ÷ 总雷数</td><td>按题目要求，安全翻格或正确插旗达标得 1 分</td></tr><tr data-more=""><th scope="row">OvO</th><td>接近出口或金币，最多 0.5，完成目标加用时奖励</td><td>按题目要求，晋级或收币成功得 1 分</td></tr><tr data-more=""><th scope="row">Pac-Man</th><td>游戏分数 ÷ 6,000</td><td>单命最高分 ÷ 6,000</td></tr><tr data-more=""><th scope="row">Snake</th><td>苹果数 ÷ 20</td><td>最多苹果数 ÷ 20</td></tr><tr data-more=""><th scope="row">Temple Run</th><td>游戏分数 ÷ 20,000</td><td>游戏分数 ÷ 20,000，另验时序与停止原因</td></tr><tr data-more=""><th scope="row">Tetris</th><td>消行数 ÷ 60</td><td>消行数 ÷ 60</td></tr><tr data-more=""><th scope="row">Vex 3</th><td>（最高检查点数 + 是否触发出口）÷（检查点总数 + 1）</td><td>最高检查点数 ÷ 目标数，部分任务另要求到达出口</td></tr><tr data-more=""><th scope="row">Whack-a-Mole</th><td>净命中 ÷ 20，可超过 1，误击炸弹扣分</td><td>首回合净命中 ÷ 20，限制在 0–1，未完成记 0</td></tr><tr data-more=""><th scope="row">Wordle</th><td>（最佳单行绿格数 + 猜中时剩余次数）÷ 10</td><td>猜中指定词得 1 分</td></tr></tbody>
+
+
 </table>
-<div class="ruleNotes">
-<p><b>Flappy</b>　过管数从 3 增至 4，进度从 0.3 增至 0.4。奖励系数取 1 时，这一步获得 <b>+0.1</b>。这组六款的进度和任务分都以 1 为上限。</p>
-<p hidden=""><b>Breakout</b>　每多接一次球，进度就增加 0.05。即使最终没能清空砖块，策略也能获得接球的反馈。表中未特别标注的比例上限为 1。</p>
-<p hidden=""><b>Astray 与 OvO</b>　完成目标时基础进度记满 0.5，再加 0.5 ÷ (1 + t/h)。t 为模拟游戏秒数，h 分别为 10 秒和 3.5 秒。扫雷错旗抵扣，纪录最低为 0。Vex 3 任务分上限为 1。</p>
-</div></div>
-<div class="prose" id="balancing"><h3>不同游戏如何共享策略更新</h3>
-<p>即使每款游戏都采 32 局，长局也能贡献更多回答词元。动作格式越长，每次决策参与损失计算的词元也越多。再加上不同游戏的奖励尺度差异，少数游戏可能占据大部分更新信号。</p>
-<p>我们在另一次 <b>12 款游戏联合训练</b>中，为每款游戏统计有效回答词元数和近期优势幅度。词元越多、优势幅度越大，给这款游戏的单个词元分配的权重就越小。权重归一化后用于策略更新，价值模型仍拟合原始折扣回报。</p></div>
+<div class="ruleNotes" data-more="">
+<p><b>Flappy</b>　从 3 根管道到 4 根，进度从 0.3 增至 0.4。奖励系数为 1 时，这一步获得 +0.1。</p>
+<p><b>Breakout</b>　每次接球都能获得 0.05 的进度增量。原生任务则要求清空砖块并获胜才得分。</p>
+<p><b>Astray 与 OvO</b>　完成目标时基础进度记满 0.5，再加 0.5 ÷ (1 + t/h)。t 为模拟游戏秒数，h 分别为 10 秒和 3.5 秒。扫雷错旗抵扣，纪录最低为 0。Vex 3 任务分上限为 1。</p>
+</div></div></div><button aria-controls="rewards-details-body" aria-describedby="rewards-details-title" class="moreToggle" hidden="" type="button"><span>View more</span><svg aria-hidden="true" viewbox="0 0 16 16"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"></path></svg></button></article>
+<div class="prose" id="balancing"><h3>十二游戏实验 · 等量采样下的更新偏差</h3><p class="thesis">即使每款游戏各采 32 局，不同游戏对策略更新的影响仍可能相差很大。</p><dl class="keyPoints"><div><dt>偏差来源</dt><dd>长局包含更多决策，复杂动作需要更多回答词元。若这些游戏的优势幅度也更大，它们在策略损失中的占比就会进一步上升。</dd></div><div><dt>调整方法</dt><dd>在另一次十二游戏实验中，我们按游戏统计有效回答词元数和近期优势幅度。两者越大，单个词元的权重越低。权重归一化后用于策略更新，价值模型继续拟合原始折扣回报。</dd></div><div><dt>第 58 轮</dt><dd>Mario 贡献了 82,963 个有效回答词元。加权并裁剪后，它在绝对优势总量中的占比从 <b>39.69%</b> 降到 <b>8.23%</b>。</dd></div></dl></div>
 <div class="diagram" id="balance">
 <div class="bar"><strong>各游戏的绝对优势占比</strong><span class="mono" id="balanceRound"></span></div>
 <div class="legend"><span>●　加权前</span><span class="ink">●　加权并裁剪后</span><span>虚线　十二款等分参考值 8.33%</span></div>
@@ -258,26 +246,26 @@
 <label class="clockCtrl">采样轮次<input id="balanceSlider" max="58" min="0" type="range" value="58"/><b id="balanceId"></b></label>
 <p id="balanceNote"></p>
 </div>
-<p class="note">按有效回答词元统计绝对优势的份额。这个指标衡量送入策略损失的信号分布，实际梯度还受概率比和 PPO 裁剪影响。拖动滑块可查看这次实验记录的 59 轮采样。</p>
-<div class="theory" id="ppo">
-<div class="label">POLICY UPDATE</div><h3>从游戏进度到 PPO 更新</h3>
+<p class="note"><b>读图提示</b>　图中是送入策略损失的绝对优势占比。实际梯度还受概率比和 PPO 裁剪影响。拖动滑块可查看全部 59 轮。</p>
+<article aria-labelledby="ppo-details-title" class="fold" id="ppo-details"><h3 class="previewTitle" id="ppo-details-title">PPO 公式 · 折扣回报、优势加权、策略与价值损失</h3><div class="foldBody" id="ppo-details-body"><div class="theory" id="ppo">
+
 <p>以下参数来自十二游戏实验。用 g 表示游戏，t 表示有效动作序号。每次提交时刻记为 b，游戏进度记为 p。这个实验的奖励系数 s 为 1，回报按有效决策步折扣。</p>
 <div class="eqTriplet">
 <div><small>01　动作奖励</small><img alt="r_t=s\,[p_g(b_{t+1})-p_g(b_t)] " class="math" src="../assets/math/eq-03.svg" style="width:253.11999999999998px"/><p>相邻提交之间的进度变化归到当前动作。这个区间也可能包含较早输入的延迟效果。</p></div>
 <div><small>02　折扣回报</small><img alt="G_t=r_t+\gamma_g G_{t+1}" class="math" src="../assets/math/eq-04.svg" style="width:172.89px"/><p>终局后的回报为 0。Tetris 和 Snake 的折扣因子为 0.99，其余十款为 0.95。</p></div>
 <div><small>03　优势估计</small><img alt="A_t=G_t-V_{\rm old}(o_t)" class="math" src="../assets/math/eq-05.svg" style="width:180.79999999999998px"/><p>旧价值模型在生成首个回答词元前估计回报。优势为正，表示实际回报高于预期。</p></div>
 </div>
-<details id="weightMath"><summary>按游戏平衡策略更新权重</summary>
+<div class="supplement" data-more="" id="weightMath"><h4>按游戏平衡策略更新权重</h4>
 <p>先按全批有效决策的标准差缩放优势，保留正负号。每次决策有 ℓ 个有效回答词元。对每款游戏，统计词元总数 N 和按词元加权的平均绝对优势 m。</p>
 <div class="eqPair">
 <div><small>全批缩放与词元统计</small><img alt="\widetilde A_t=\frac{A_t}{\max(\mathrm{sd}(A),0.02)+10^{-6}}" class="math" src="../assets/math/eq-06.svg" style="width:231.64999999999998px"/><img alt="N_g=\sum_{t\in g}\ell_t,\quad m_g=\frac{\sum_{t\in g}\ell_t|\widetilde A_t|}{N_g}" class="math" src="../assets/math/eq-07.svg" style="width:271.2px"/></div>
 <div><small>平滑优势幅度</small><img alt="e_g=0.7e_g^{\rm prev}+0.3m_g" class="math" src="../assets/math/eq-08.svg" style="width:219.21999999999997px"/><img alt="d_g=\max(e_g,0.005)" class="math" src="../assets/math/eq-09.svg" style="width:205.65999999999997px"/><p>首次出现时用本轮的 m 初始化，之后每轮更新。下限避免小幅波动被过度放大。</p></div>
 <div><small>游戏权重与归一化</small><img alt="u_g=\min\!\left(10,\frac{\bar N}{N_g}\frac{\bar d}{d_g}\right)" class="math" src="../assets/math/eq-10.svg" style="width:197.74999999999997px"/><img alt="w_g=\frac{u_g\sum_h N_h}{\sum_h N_h u_h}" class="math" src="../assets/math/eq-11.svg" style="width:109.60999999999999px"/><p>横线表示本批有效游戏间的均值。归一化后，有效回答词元的平均权重为 1。</p></div>
 <div><small>策略优势与图中的占比</small><img alt="B_t=\mathrm{clip}(w_g\widetilde A_t,-10,10)" class="math" src="../assets/math/eq-12.svg" style="width:261.03px"/><img alt="S_g(X)=\frac{\sum_{t\in g}\ell_t|X_t|}{\sum_t\ell_t|X_t|}" class="math" src="../assets/math/eq-13.svg" style="width:150.29px"/><p>上图灰条使用缩放后的优势，蓝条使用加权并裁剪后的优势 B。</p></div></div>
-</details>
-<h3 class="lossHead">策略模型与价值模型的损失</h3>
-<p>一次动作可以由多个词元组成。第 t 次决策的所有有效回答词元共用加权优势 B 和原始折扣回报 G。下面的 j 表示回答中的词元位置，两项损失都按有效回答词元取平均。</p>
-<div class="eqPair lossGrid">
+</div>
+<h3 class="lossHead" data-more="">策略模型与价值模型的损失</h3>
+<p data-more="">一次动作可以由多个词元组成。第 t 次决策的所有有效回答词元共用加权优势 B 和原始折扣回报 G。下面的 j 表示回答中的词元位置，两项损失都按有效回答词元取平均。</p>
+<div class="eqPair lossGrid" data-more="">
 <div><small>ACTOR　/　策略更新</small>
 <p>在相同观测与回答前缀下，比较当前策略与采样策略对同一词元给出的概率。采样概率在更新期间固定。</p>
 <img alt="\Delta_{t,j}=\log p_\theta-\log p_{\rm roll}" class="math" src="../assets/math/eq-14.svg" style="width:232.77999999999997px"/>
@@ -300,30 +288,33 @@
 <p>每个位置取两种误差中的较大值。即使当前预测直接跳到目标附近，损失仍会计入受限更新下的误差。</p>
 <div class="lossResult"><img alt="L_{\rm critic}=\frac{1}{2}\mathbb{E}_{t,j}\!\left[\max(E_{t,j},E^{\rm clip}_{t,j})\right] " class="math" src="../assets/math/eq-24.svg" style="width:301.71px"/></div>
 </div></div>
-</div>
-</section><section class="band" id="results"><div class="shell block">
-<div class="label">07　/　NATIVE EVALUATION</div><h2>原生评测与有效性检查</h2>
-<p class="lead">早期六游戏实验在同一批留出种子上对比 SFT 和 PPO。评测保留浏览器的原生时钟，让两个模型在相同的资源配置下运行。</p>
-<ol class="principles">
+</div></div><button aria-controls="ppo-details-body" aria-describedby="ppo-details-title" class="moreToggle" hidden="" type="button"><span>View more</span><svg aria-hidden="true" viewbox="0 0 16 16"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"></path></svg></button></article>
+<div class="checks"><h3>PPO 训练中的三项检查</h3><ol><li><b>先核对输入回执</b><p>把动作文本和实际派发的按键逐步对照。模型操作失败计入成绩，执行器漏发按键单独标记。</p></li><li><b>固定采样策略的概率</b><p>保留生成回答时的逐词元对数概率。更新时按同一张截图和同一段回答前缀计算新概率，避免概率比对应到不同动作。</p></li><li><b>分开看采样和评测</b><p>用训练曲线筛选候选权重，再在留出种子上测原生得分。同步记录每款游戏的有效局数和时延分布。</p></li></ol></div></section><section class="opening" id="results"><div class="shell block"><div class="headline"><div class="outcome">
+<div class="label">08　/　NATIVE EVALUATION</div>
+<h2>原生标准评测</h2>
+<div class="bigScore"><div><small>SFT</small>0.2641</div><span>→</span><div><small>PPO</small>0.4738</div></div>
+<div class="average">归一化任务分 · 六款等权平均 · 满分 1</div>
+<p><b>比较方法</b>　以多游戏 SFT 后的 Qwen3.5-4B 为基线，从同一权重出发做六游戏 PPO。两种策略在原生浏览器中使用相同的留出种子。</p><p><b>Flappy</b>　平均任务分从 0.0763 升至 0.6488。80 局中，通过 10 根管道的局数从 0 增至 36。六款游戏都参与过训练，留出的是种子。</p></div><div class="compare">
+<div class="bar"><strong>逐游戏对照</strong><div class="tabs" id="views"><button class="on">任务均分</button><button>决策时延</button></div></div>
+<div id="graph"></div><p class="note" id="graphHelp"></p></div></div><article aria-labelledby="protocol-title" class="fold" id="protocol"><h3 class="previewTitle" id="protocol-title">评测协议与基线</h3>
+<div class="foldBody" id="protocol-body"><p>这组实验使用早期 SFT 权重，未测通用模型直接游玩的得分。我们根据训练奖励选取第 119 轮更新后的 PPO 策略。每款游戏只对各策略的有效局求均分，再对六款游戏等权平均。</p><ol class="principles">
 <li><b>固定任务与协议</b><p>统一评测种子、浏览器与游戏版本、图像和动作接口、解码参数及时间预算。</p></li>
 <li><b>隔离计算资源</b><p>每张 GPU 专供一个评测模型，游戏与浏览器进程绑定到分配的 CPU 物理核。</p></li>
-<li><b>固定并发数</b><p>Cubefield 和 Temple Run 每卡双局，其余游戏每卡单局。同卡两局共享资源。</p></li>
-<li><b>分开统计冷启动</b><p>首步单列。常规步骤分别统计截图、请求排队、模型调用、输入提交和完整决策周期的中位数与 P95。</p></li>
-<li><b>依据回执判断有效性</b><p>策略失败仍计分。Flappy 首次请求太慢导致的零分保留。Pac-Man 有一局请求向下却未实际按键，排除出评分。</p></li>
-<li><b>按种子配对比较</b><p>各模型先在每款游戏的有效局内求均分。比较分差时只保留双方都有效的配对，在游戏内按种子重采样估计区间。</p></li>
-</ol>
-<div class="diagram results">
-<div class="bar"><strong>六游戏原生评测</strong><div class="tabs" id="views"><button class="on">任务均分</button><button>配对差值</button><button>决策时延</button></div></div>
-<div id="graph"></div><p class="note" id="graphHelp"></p></div>
-<div class="prose">
-<h3>逐游戏配对分析</h3>
-<p>Flappy 达标次数从 0/80 到 36/80，逐局比较有 68 胜、11 平、1 负。Flappy、Dino、Temple Run 的配对区间均高于零。其余三款的区间跨过零。所有游戏都参与过 PPO，留出的是每款游戏的种子，跨游戏泛化仍待检验。</p>
-</div>
+<li data-more=""><b>固定并发数</b><p>Cubefield 和 Temple Run 每卡双局，其余游戏每卡单局。同卡两局共享资源。</p></li>
+<li data-more=""><b>分开统计冷启动</b><p>首步单列。常规步骤分别统计截图、请求排队、模型调用、输入提交和完整决策周期的中位数与 P95。</p></li>
+<li data-more=""><b>依据回执判断有效性</b><p>策略失败仍计分。Flappy 首次请求太慢导致的零分保留。Pac-Man 有一局请求向下却未实际按键，排除出评分。</p></li>
+
+</ol></div><button aria-controls="protocol-body" aria-describedby="protocol-title" class="moreToggle" hidden="" type="button"><span>View more</span><svg aria-hidden="true" viewbox="0 0 16 16"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"></path></svg></button></article></div></section><section class="band" id="test"><div class="shell block">
+<div class="label">09　/　LATENCY SENSITIVITY</div><h2>截图预算改变了可用的操作窗口</h2>
+<div class="sensitivity">Cubefield 达标局数　<b>47/50</b>　→　<b>20/50</b></div><p class="lead"><b>调整截图预算后，50 局中达标的局数从 47 降至 20。</b> 我们固定 PPO 模型、地图种子和 15 万分目标，将每个周期的截图预算从 20 ± 5 ms 调至 30 ± 10 ms。± 表示预算的随机采样范围。</p>
+<div class="instrument">
+<div class="bar"><strong>每格一个种子</strong><div class="tabs" id="cubeModes"><button class="on">20 ± 5 ms</button><button>30 ± 10 ms</button></div></div>
+<div id="field"><div><b id="pass"></b><span>局达标</span><p id="mean"></p></div><div id="seeds"></div></div>
+<div class="legend"><span class="ink">■　达标</span><span>□　未达标</span><span>选择任一格查看对应种子</span></div>
+<div id="seedinfo"></div></div>
+<article aria-labelledby="dense-segment-title" class="fold" id="dense-segment"><h3 class="previewTitle" id="dense-segment-title">密集路段的观测周期与配对结果</h3><div class="foldBody" id="dense-segment-body"><p class="previewLead">在密集路段，调整截图预算后，平均观测周期从 179.88 ms 增至 189.94 ms，仍短于原生双局的 198.82 ms。</p><div class="two" data-more=""><article><h3>密集路段的观测周期</h3><p><b>第二组更接近原生周期。</b> 在 64,000–69,000 分的密集路段，两组模拟的平均观测周期分别为 179.88 和 189.94 ms，原生浏览器每卡双局为 198.82 ms。各组能到达该路段的局数不同。</p></article><article><h3>配对结果与局限</h3><p><b>30 个种子分数下降，19 个持平，1 个上升。</b> 均分差为 −0.3043，配对 95% 区间为 [−0.382, −0.227]。关卡和视觉效果可能共用随机数，同一种子也可能生成不同障碍。</p></article></div></div><button aria-controls="dense-segment-body" aria-describedby="dense-segment-title" class="moreToggle" hidden="" type="button"><span>View more</span><svg aria-hidden="true" viewbox="0 0 16 16"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"></path></svg></button></article>
+<aside class="insight"><h3>不同硬件上的延迟泛化</h3><p class="thesis">训练覆盖了多种延迟，跨显卡、跨模型的表现仍需实测。</p><dl class="keyPoints"><div><dt>训练范围</dt><dd>后续六游戏训练中，Cubefield 每周期从 20–40 ms 均匀抽取截图预算，决策预算在 160 ± 15 ms 内波动。上面的实验同时改变了预算中心和范围，无法单独估计抖动的影响。</dd></div><div><dt>验证方法</dt><dd>换显卡后，先复测取图、推理和派发延迟，再用相同种子比较原生成绩。换模型还会改变动作选择，需要另做对照。</dd></div></dl></aside>
 </div></section>
-<section class="shell block" id="future">
-<div class="label">COMING SOON</div>
-<h2>40 多款游戏的联合训练</h2>
-<p class="lead">新一轮 SFT 数据仍在采集与核验。计划在 40 多款游戏上开展联合训练，完成后将更新训练曲线及同一批留出任务上的原生评测结果。</p>
-</section></main>
+<section class="ending" id="future"><div class="shell"><div class="label">10　/　TAKEAWAYS</div><h2>从并行训练回到实时交互</h2><div class="closeGrid"><div><b>时间</b><p>把取图、推理、派发放在同一条时间轴上。即使推理耗时相近，不同游戏看到动作反馈的时刻也不同。</p></div><div><b>更新</b><p>对每款游戏同时检查有效词元数与优势幅度。即使每款游戏的局数相同，共享策略收到的信号也可能相差很大。</p></div><div><b>证据</b><p>早期六游戏对照支持从 SFT 继续做 PPO。这组实验只留出了种子，跨游戏和跨硬件泛化仍需独立验证。</p></div></div><div class="nextStudy"><strong>40+ 游戏联合训练</strong><span>COMING SOON</span><p>下一轮将使用新采集的数据建立 SFT 基线，再比较同一批留出任务上的 PPO 得分、有效率与延迟。大规模原生标准评测结果尚未发布。</p></div></div></section><section class="shell" id="refs"><h3>相关工作</h3><a href="https://arxiv.org/abs/2604.07429" rel="noopener" target="_blank"><b>GameWorld ↗</b><div>Towards Standardized and Verifiable Evaluation of Multimodal Game Agents<p>浏览器任务、统一动作接口与基于状态的可验证评测。</p></div></a></section></main>
 <footer><div class="shell bar"><a class="logo" href="#home"><svg><use href="#mark"></use></svg>Real-Time Gameplay Agents</a><span>研究进展 · 2026.12.17</span><a href="#home">返回顶部 ↑</a></div></footer>
 </body></html>

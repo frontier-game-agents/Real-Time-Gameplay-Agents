@@ -1,4 +1,4 @@
-# Real-Time Gameplay Agents
+# Real-Time Gameplay Agents · V2
 
 A bilingual research site on real-time gameplay, browser timing, supervised fine-tuning and multi-game PPO. The site includes recorded decisions, training examples, interactive timing diagrams, reward definitions and evaluation results.
 
@@ -49,7 +49,7 @@ python3 tools/sync_home.py
 python3 tools/check_site.py
 ```
 
-The current site distinguishes available replays from pending uploads. The 43 catalog entries include game variants. Six games have paired SFT and PPO clips. The prompt explorer contains examples for 31 games. The training chart shows the first 120 rounds. The 12-game weighting analysis comes from a separate run. Joint results across 40+ games are pending.
+The collection exceeds one million training decisions and is growing. The six-game comparison uses an earlier Qwen3.5-4B gameplay SFT checkpoint. The current site distinguishes available replays from pending uploads. The 43 catalog entries include game variants. Six games have paired SFT and PPO clips. The prompt explorer contains examples for 42 entries. MC-OOD has a diagnostic image only. The training chart shows the first 120 rounds. The 12-game weighting analysis comes from a separate run. Joint results across 40+ games are pending.
 
 ## Asset notes
 

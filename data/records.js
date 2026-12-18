@@ -10871,8 +10871,7 @@ window.gameplayData = {
       ],
       "imageFirst": true,
       "action": "Space",
-      "sample": 3,
-      "count": 41230
+      "sample": 3
     },
     {
       "id": "templerun",
@@ -10883,8 +10882,7 @@ window.gameplayData = {
       ],
       "imageFirst": true,
       "action": "Up",
-      "sample": 29,
-      "count": 36768
+      "sample": 29
     },
     {
       "id": "dino",
@@ -10895,8 +10893,7 @@ window.gameplayData = {
       ],
       "imageFirst": true,
       "action": "Down",
-      "sample": 1,
-      "count": 56616
+      "sample": 1
     },
     {
       "id": "tetris",
@@ -10907,8 +10904,7 @@ window.gameplayData = {
       ],
       "imageFirst": true,
       "action": "Space",
-      "sample": 1,
-      "count": 150114
+      "sample": 1
     },
     {
       "id": "pacman",
@@ -10919,8 +10915,7 @@ window.gameplayData = {
       ],
       "imageFirst": true,
       "action": "Up",
-      "sample": 1,
-      "count": 40000
+      "sample": 1
     },
     {
       "id": "cubefield",
@@ -10931,8 +10926,7 @@ window.gameplayData = {
       ],
       "imageFirst": true,
       "action": "Right",
-      "sample": 18,
-      "count": 98168
+      "sample": 18
     },
     {
       "id": "ovo",
@@ -10943,8 +10937,7 @@ window.gameplayData = {
       ],
       "imageFirst": false,
       "action": "0-1 Up+Right",
-      "sample": 5,
-      "count": 16519
+      "sample": 5
     },
     {
       "id": "astray",
@@ -10955,8 +10948,7 @@ window.gameplayData = {
       ],
       "imageFirst": true,
       "action": "Right",
-      "sample": 1,
-      "count": 47807
+      "sample": 1
     },
     {
       "id": "boxel_rebound",
@@ -10967,8 +10959,7 @@ window.gameplayData = {
       ],
       "imageFirst": true,
       "action": "wait",
-      "sample": 1,
-      "count": 11273
+      "sample": 1
     },
     {
       "id": "breakout",
@@ -10980,8 +10971,7 @@ window.gameplayData = {
       ],
       "imageFirst": true,
       "action": "Right",
-      "sample": 1,
-      "count": 55517
+      "sample": 1
     },
     {
       "id": "captaincallisto",
@@ -10992,8 +10982,7 @@ window.gameplayData = {
       ],
       "imageFirst": false,
       "action": "0-1 Right",
-      "sample": 1,
-      "count": 15016
+      "sample": 1
     },
     {
       "id": "core_ball",
@@ -11004,8 +10993,7 @@ window.gameplayData = {
       ],
       "imageFirst": true,
       "action": "wait",
-      "sample": 1,
-      "count": 2646
+      "sample": 1
     },
     {
       "id": "doodle_jump",
@@ -11016,8 +11004,7 @@ window.gameplayData = {
       ],
       "imageFirst": true,
       "action": "Left",
-      "sample": 1,
-      "count": 51069
+      "sample": 1
     },
     {
       "id": "edge_surf",
@@ -11028,8 +11015,7 @@ window.gameplayData = {
       ],
       "imageFirst": true,
       "action": "wait",
-      "sample": 1,
-      "count": 677
+      "sample": 1
     },
     {
       "id": "game2048",
@@ -11040,8 +11026,7 @@ window.gameplayData = {
       ],
       "imageFirst": true,
       "action": "Up",
-      "sample": 1,
-      "count": 25296
+      "sample": 1
     },
     {
       "id": "geodash",
@@ -11052,8 +11037,7 @@ window.gameplayData = {
       ],
       "imageFirst": true,
       "action": "Space",
-      "sample": 1,
-      "count": 1612
+      "sample": 1
     },
     {
       "id": "goldminer",
@@ -11064,8 +11048,7 @@ window.gameplayData = {
       ],
       "imageFirst": true,
       "action": "wait",
-      "sample": 1,
-      "count": 37086
+      "sample": 1
     },
     {
       "id": "hextris",
@@ -11076,8 +11059,7 @@ window.gameplayData = {
       ],
       "imageFirst": true,
       "action": "Down",
-      "sample": 1,
-      "count": 13145
+      "sample": 1
     },
     {
       "id": "mario",
@@ -11088,8 +11070,7 @@ window.gameplayData = {
       ],
       "imageFirst": false,
       "action": "0-1 Up",
-      "sample": 1,
-      "count": 220274
+      "sample": 1
     },
     {
       "id": "minecraft",
@@ -11101,8 +11082,7 @@ window.gameplayData = {
       ],
       "imageFirst": true,
       "action": "5-6 Mouse -600 300;6-7 Mouse -185 256",
-      "sample": 1,
-      "count": 36136
+      "sample": 1
     },
     {
       "id": "minesweeper",
@@ -11113,8 +11093,7 @@ window.gameplayData = {
       ],
       "imageFirst": true,
       "action": "{\"action\": {\"key\": \"Mouse\", \"dx\": 36, \"dy\": 565, \"click\": \"LMB\"}}",
-      "sample": 1,
-      "count": 33157
+      "sample": 1
     },
     {
       "id": "monkeymart",
@@ -11125,8 +11104,7 @@ window.gameplayData = {
       ],
       "imageFirst": false,
       "action": "0-1 Down",
-      "sample": 1,
-      "count": 6261
+      "sample": 1
     },
     {
       "id": "ns_shaft",
@@ -11137,8 +11115,7 @@ window.gameplayData = {
       ],
       "imageFirst": true,
       "action": "wait",
-      "sample": 1,
-      "count": 12398
+      "sample": 1
     },
     {
       "id": "restless_wing",
@@ -11149,8 +11126,7 @@ window.gameplayData = {
       ],
       "imageFirst": true,
       "action": "wait",
-      "sample": 1,
-      "count": 637
+      "sample": 1
     },
     {
       "id": "rocketleague",
@@ -11161,8 +11137,7 @@ window.gameplayData = {
       ],
       "imageFirst": true,
       "action": "Right",
-      "sample": 1,
-      "count": 6717
+      "sample": 1
     },
     {
       "id": "run3",
@@ -11173,8 +11148,7 @@ window.gameplayData = {
       ],
       "imageFirst": true,
       "action": "wait",
-      "sample": 1,
-      "count": 238
+      "sample": 1
     },
     {
       "id": "snake",
@@ -11185,8 +11159,7 @@ window.gameplayData = {
       ],
       "imageFirst": true,
       "action": "Right",
-      "sample": 1,
-      "count": 36917
+      "sample": 1
     },
     {
       "id": "stack",
@@ -11197,8 +11170,7 @@ window.gameplayData = {
       ],
       "imageFirst": true,
       "action": "wait",
-      "sample": 1,
-      "count": 7433
+      "sample": 1
     },
     {
       "id": "tinystrike",
@@ -11209,8 +11181,7 @@ window.gameplayData = {
       ],
       "imageFirst": false,
       "action": "{\"keys\":[],\"mouse\":[-34,-20]}",
-      "sample": 1,
-      "count": 5617
+      "sample": 1
     },
     {
       "id": "whackamole",
@@ -11221,8 +11192,7 @@ window.gameplayData = {
       ],
       "imageFirst": true,
       "action": "wait",
-      "sample": 1,
-      "count": 26933
+      "sample": 1
     },
     {
       "id": "wordle",
@@ -11233,8 +11203,117 @@ window.gameplayData = {
       ],
       "imageFirst": true,
       "action": "{\"action\": {\"word\": \"SPELT\"}}",
-      "sample": 1,
-      "count": 9622
+      "sample": 1
+    },
+    {
+      "id": "sml",
+      "system": "You are a real-time game-playing agent. You see frames of a game and must choose the keyboard or mouse input for this moment.\n\nInputs are named after physical keys and mouse controls (the instruction says which subset is legal in this game and what each one does there):\n  Up, Down, Left, Right - the arrow keys\n  Space                 - the space bar\n  LMB                   - the left mouse button\n  Mouse                 - move the mouse by dx, dy pixels (given as extra fields)\n  wait                  - press nothing this moment; a key you were holding is released\n\nFor a one-word game, reply with exactly one legal key name or wait: it is the input for the coming control cycle, and the game's instruction says whether that key is tapped or held. For a game that asks for a plan, reply with intervals <offset>-<until> <keys> separated by \";\": keys joined with \"+\" are held together during [offset, until), wait holds nothing, and none is an empty plan. For example, 18-20 Up+Right;21-24 Down holds both arrows during the first interval; separate intervals do not overlap. Use only the combinations and extra fields allowed by that game's instruction.\n\nThe game does not pause while you think, so answer for the situation as it will be a moment from now, not as it was when the frame was taken.\n\nReply with exactly one legal key name or wait for a one-word game. Only when the instruction asks for a plan, reply with that plan line and nothing else.",
+      "prompt": "Game: Super Mario Land. This is a one-word game. Legal keys: wait, Left, Right, Up, Up+Left, Up+Right, Down. Right and Left run, Up jumps, Up+Right and Up+Left jump sideways, and Down crouches. Each answer replaces the held keys. Repeat to keep holding. Release Up before jumping again. wait immediately releases all keys. Run right through the level. Jump on Goombas and over gaps. The game does not pause while you think. You receive one current native game image. Reply with one legal key only; no explanation or plan.\nWhat is the next action?",
+      "images": [
+        "media/prompts/sml-0.png"
+      ],
+      "imageFirst": true,
+      "action": "Right"
+    },
+    {
+      "id": "wolf3d",
+      "system": "You are a real-time game-playing agent. You see frames of a game and must choose the keyboard or mouse input for this moment.\n\nInputs are named after physical keys and mouse controls (the instruction says which subset is legal in this game and what each one does there):\n  Up, Down, Left, Right - the arrow keys\n  Space                 - the space bar\n  LMB                   - the left mouse button\n  Mouse                 - move the mouse by dx, dy pixels (given as extra fields)\n  wait                  - press nothing this moment; a key you were holding is released\n\nFor a one-word game, reply with exactly one legal key name or wait: it is the input for the coming control cycle, and the game's instruction says whether that key is tapped or held. For a game that asks for a plan, reply with intervals <offset>-<until> <keys> separated by \";\": keys joined with \"+\" are held together during [offset, until), wait holds nothing, and none is an empty plan. For example, 18-20 Up+Right;21-24 Down holds both arrows during the first interval; separate intervals do not overlap. Use only the combinations and extra fields allowed by that game's instruction.\n\nThe game does not pause while you think, so answer for the situation as it will be a moment from now, not as it was when the frame was taken.\n\nReply with exactly one legal key name or wait for a one-word game. Only when the instruction asks for a plan, reply with that plan line and nothing else.\nThis game additionally permits physical key X.",
+      "prompt": "Game: Wolfenstein 3D. This is a one-word game. Legal keys: Up, Down, Left, Right, X, Space, wait. Up and Down walk forward and backward, Left and Right turn, X fires the weapon and Space opens the door you face; each key is held for 400 ms. wait presses nothing for 400 ms. Complete the task's objective. Shoot guards before they shoot you. The game does not pause while you think. You receive one current native game image. Reply with one legal key only; no explanation or plan.\nWhat is the next action?",
+      "images": [
+        "media/prompts/wolf3d-0.png"
+      ],
+      "imageFirst": true,
+      "action": "Right"
+    },
+    {
+      "id": "vex3",
+      "system": "You are a real-time game-playing agent. You see frames of a game and must choose the keyboard or mouse input for this moment.\n\nInputs are named after physical keys and mouse controls (the instruction says which subset is legal in this game and what each one does there):\n  Up, Down, Left, Right - the arrow keys\n  Space                 - the space bar\n  LMB                   - the left mouse button\n  Mouse                 - move the mouse by dx, dy pixels (given as extra fields)\n  wait                  - press nothing this moment; a key you were holding is released\n\nFor a one-word game, reply with exactly one legal key name or wait: it is the input for the coming control cycle, and the game's instruction says whether that key is tapped or held. For a game that asks for a plan, reply with intervals <offset>-<until> <keys> separated by \";\": keys joined with \"+\" are held together during [offset, until), wait holds nothing, and none is an empty plan. For example, 18-20 Up+Right;21-24 Down holds both arrows during the first interval; separate intervals do not overlap. Use only the combinations and extra fields allowed by that game's instruction.\n\nThe game does not pause while you think, so answer for the situation as it will be a moment from now, not as it was when the frame was taken.\n\nReply with exactly one legal key name or wait for a one-word game. Only when the instruction asks for a plan, reply with that plan line and nothing else.",
+      "prompt": "VEX3: reach checkpoints and exit; avoid spikes, saws and falling hazards. Left/Right move, Up jumps on a press edge (release Up before another jump), Down+direction crouch-slides.\nReply exactly one interval: 0-1 <keys>. Legal keys: wait, Left, Right, Up, Up+Left, Up+Right, Down+Left, Down+Right. 0-1 means replace held keys immediately on receipt, keep them until the next decision; wait releases all. It is a decision-cycle interval, not a fixed-time schedule.\nPrevious held input: wait",
+      "images": [
+        "media/prompts/vex3-0.png"
+      ],
+      "imageFirst": true,
+      "action": "0-1 Down+Right"
+    },
+    {
+      "id": "vizdoom",
+      "system": "You are a real-time game-playing agent. You see frames of a game and must choose the keyboard or mouse input for this moment.\n\nInputs are named after physical keys and mouse controls (the instruction says which subset is legal in this game and what each one does there):\n  Up, Down, Left, Right - the arrow keys\n  Space                 - the space bar\n  LMB                   - the left mouse button\n  Mouse                 - move the mouse by dx, dy pixels (given as extra fields)\n  wait                  - press nothing this moment; a key you were holding is released\n\nFor a one-word game, reply with exactly one legal key name or wait: it is the input for the coming control cycle, and the game's instruction says whether that key is tapped or held. For a game that asks for a plan, reply with intervals <offset>-<until> <keys> separated by \";\": keys joined with \"+\" are held together during [offset, until), wait holds nothing, and none is an empty plan. For example, 18-20 Up+Right;21-24 Down holds both arrows during the first interval; separate intervals do not overlap. Use only the combinations and extra fields allowed by that game's instruction.\n\nThe game does not pause while you think, so answer for the situation as it will be a moment from now, not as it was when the frame was taken.\n\nReply with exactly one legal key name or wait for a one-word game. Only when the instruction asks for a plan, reply with that plan line and nothing else.",
+      "prompt": "Game: ViZDoom basic. This is a one-word game. Legal keys: Up, Down, Left, Right, LMB, Space, wait. Up/Down move forward/backward, Left/Right turn, LMB fires and Space uses. The key is held immediately until the next answer; wait releases all inputs. Native speed is 35 tic/s. No strafe, weapon selection or multi-key combinations. Doom uses native horizontal auto-aim. Eliminate visible monsters and survive. The game does not pause while you think. You receive one current native game image. Reply with one legal key only; no explanation or plan.\nPrevious confirmed held input: wait.\nWhat is the next action?",
+      "images": [
+        "media/prompts/vizdoom-0.png"
+      ],
+      "imageFirst": true,
+      "action": "Left"
+    },
+    {
+      "id": "fireboy_watergirl",
+      "system": "You are a real-time game-playing agent. You see frames of a game and must choose the keyboard or mouse input for this moment.\n\nInputs are named after physical keys and mouse controls (the instruction says which subset is legal in this game and what each one does there):\n  Up, Down, Left, Right - the arrow keys\n  Space                 - the space bar\n  LMB                   - the left mouse button\n  Mouse                 - move the mouse by dx, dy pixels (given as extra fields)\n  wait                  - press nothing this moment; a key you were holding is released\n\nFor a one-word game, reply with exactly one legal key name or wait: it is the input for the coming control cycle, and the game's instruction says whether that key is tapped or held. For a game that asks for a plan, reply with intervals <offset>-<until> <keys> separated by \";\": keys joined with \"+\" are held together during [offset, until), wait holds nothing, and none is an empty plan. For example, 18-20 Up+Right ; 21-24 Down holds both arrows during the first interval; intervals for the same character must not overlap. Use only the combinations and extra fields allowed by that game's instruction.\n\nThe game does not pause while you think, so answer for the situation as it will be a moment from now, not as it was when the frame was taken.\n\nReply with exactly one legal key name or wait for a one-word game. Only when the instruction asks for a plan, reply with that plan line and nothing else.\nThis game additionally permits physical keys W, A, and D.",
+      "prompt": "Game: Fireboy and Watergirl. Legal keys: Left, Right, Up, Up+Left, Up+Right, A, D, W, W+A, W+D, wait. Fireboy walks with Left/Right and jumps with Up. Watergirl walks with A/D and jumps with W. Use + to combine a jump and movement for one character. Both must collect their own diamonds in the same attempt. Avoid water with Fireboy, lava with Watergirl and green goo with both.\nTask: Begin on level 3.\nIn the same run, Fireboy must collect at least 10 red diamonds and Watergirl must collect at least 10 blue diamonds.\nThe task succeeds as soon as both collection targets are met; finishing the level is not required.\nYou are playing 'Fireboy and Watergirl in The Forest Temple', controlling BOTH characters in the same run.\nFireboy: ArrowLeft/ArrowRight to move, ArrowUp to jump (combine for diagonal jumps).\nWatergirl: A/D to move, W to jump (combine for diagonal jumps).\nGreen acid pools kill both characters; red lava kills Watergirl; blue water kills Fireboy.\nButtons, levers, boxes and moving platforms open paths; both exit doors complete the level.\nReturn one short plan in offset-until keys format. Separate intervals with ' ; '. none clears future inputs and leaves active holds to expire. Count 50 ms frames from this observation (frame 0). Start each interval in [28, 59]. Hold for 1 to 10 frames and release at until. Intervals for different characters may overlap. For each character, use time order with no overlap. Example of a single move: 28-31 Right. Prefer one short hold per moving character. End the line immediately after the plan. Do not pad or repeat moves.",
+      "images": [
+        "media/prompts/fireboy_watergirl-0.png"
+      ],
+      "imageFirst": false,
+      "action": "28-38 Right ; 28-38 A"
+    },
+    {
+      "id": "flutter_tetris",
+      "system": "You are an expert Tetris player controlling a game with keyboard keys. The game is paused while you think, so take the time you need. You see one screenshot of the current game, plus a note saying which keys already ran for the falling piece. Steer the piece that is falling now in two stages. Stage 1: reply with the rotation and movement keys (at most 12) that bring the piece to the rotation and position you want, without Space. The keys run in order, one key per 100 ms of game time, and then you get a new screenshot that shows the result. A rotation turns the piece about its center and can shift which columns it covers, so check the new screenshot. Stage 2: as soon as the screenshot shows the piece in the rotation and position you want, reply with [\"Space\"] alone to hard-drop and lock it. Do not press keys that would not change the piece, such as moving into a wall. If the piece is not right yet, send corrective keys. If you put Space after other keys, those keys run and that Space is ignored. Reply with JSON only: {\"think\": \"<for a piece no keys have run for yet: first the stack height of each column 0 to 9 and the number of holes, then one or two sentences: the falling piece, where it is now, and where you want it>\", \"keys\": [\"...\", \"...\"]}.",
+      "prompt": "Game: Tetris. The playfield is the green-framed grid in the middle: 10 columns wide and 20 rows tall, with columns numbered 0 to 9 from the left wall. The falling piece is the group of colored cells that has not landed yet, normally near the top. The panel on the right shows the next pieces. Legal keys: Left moves the piece one column left, Right one column right, Up rotates it 90 degrees clockwise, Space hard-drops it to rest and locks it. Goal: clear complete horizontal lines. Keep the stack flat and avoid leaving holes under overhangs.\nNote: this is the first screenshot of this piece; no keys have run for it yet.\nWhat keys do you press now?",
+      "images": [
+        "media/prompts/flutter_tetris-0.png"
+      ],
+      "imageFirst": true,
+      "action": "{\"keys\": [\"Left\", \"Left\", \"Left\", \"Left\"]}"
+    },
+    {
+      "id": "gentlemans",
+      "system": "You are a real-time game-playing agent. You see frames of a game and must choose the keyboard or mouse input for this moment.\n\nInputs are named after physical keys and mouse controls (the instruction says which subset is legal in this game and what each one does there):\n  Up, Down, Left, Right - the arrow keys\n  Space                 - the space bar\n  LMB                   - the left mouse button\n  Mouse                 - move the mouse by dx, dy pixels (given as extra fields)\n  wait                  - press nothing this moment; a key you were holding is released\n\nFor a one-word game, reply with exactly one legal key name or wait: it is the input for the coming control cycle, and the game's instruction says whether that key is tapped or held. For a game that asks for a plan, reply with intervals <offset>-<until> <keys> separated by \";\": keys joined with \"+\" are held together during [offset, until), wait holds nothing, and none is an empty plan. For example, 18-20 Up+Right;21-24 Down holds both arrows during the first interval; separate intervals do not overlap. Use only the combinations and extra fields allowed by that game's instruction.\n\nThe game does not pause while you think, so answer for the situation as it will be a moment from now, not as it was when the frame was taken.\n\nReply with exactly one legal key name or wait for a one-word game. Only when the instruction asks for a plan, reply with that plan line and nothing else.",
+      "prompt": "Game: Another Gentleman's Adventure, a realtime platformer. This game asks for a plan.\nReturn exactly one interval: 0-1 <keys>. Legal keys: wait, Left, Right, Up, Up+Left, Up+Right.\nThe interval unit is one decision cycle: 0 is receipt of this answer; 1 is receipt of the next valid answer. It is not a fixed duration in milliseconds or physics frames.\nThe answer immediately replaces the currently held keys and keeps them held until the next decision. Repeating the same keys preserves the hold. No automatic release occurs between decisions. wait immediately releases all keys.\nLeft and Right walk. Up jumps on a press edge: release Up before jumping again. Up+Left and Up+Right jump sideways.\nCollect the coins the task asks for; avoid spikes, saws and other hazards. The game continues at native speed during inference. Answer for approximately 150ms after the screenshot capture. You see one latest full-canvas image.\nDo not restart, change game speed or invoke game internals. No extra intervals, explanations, code or coordinates.\nTask: Collect at least 1 coin in this level.\nPrevious held input: Up+Right",
+      "images": [
+        "media/prompts/gentlemans-0.png"
+      ],
+      "imageFirst": false,
+      "action": "0-1 Up+Right"
+    },
+    {
+      "id": "templerun_codex",
+      "system": "You are a real-time game-playing agent. You see frames of a game and must choose the keyboard or mouse input for this moment.\n\nInputs are named after physical keys and mouse controls (the instruction says which subset is legal in this game and what each one does there):\n  Up, Down, Left, Right - the arrow keys\n  Space                 - the space bar\n  LMB                   - the left mouse button\n  Mouse                 - move the mouse by dx, dy pixels (given as extra fields)\n  wait                  - press nothing this moment; a key you were holding is released\n\nFor a one-word game, reply with exactly one legal key name or wait: it is the input for the coming control cycle, and the game's instruction says whether that key is tapped or held. For a game that asks for a plan, reply with intervals <offset>-<until> <keys> separated by \";\": keys joined with \"+\" are held together during [offset, until), wait holds nothing, and none is an empty plan. For example, 18-20 Up+Right;21-24 Down holds both arrows during the first interval; separate intervals do not overlap. Use only the combinations and extra fields allowed by that game's instruction.\n\nThe game does not pause while you think, so answer for the situation as it will be a moment from now, not as it was when the frame was taken.\n\nReply with exactly one legal key name or wait for a one-word game. Only when the instruction asks for a plan, reply with that plan line and nothing else.",
+      "prompt": "Game: Temple Run. This is a one-word game. Legal keys: Up, Down, Left, Right, wait. Each answer taps that key once; wait presses nothing and keeps any input already queued. The runner sprints forward by itself and cannot stop. Left or Right turns at a corner or junction: press it as the turn arrives (a green check shows the turn is queued), otherwise you run off the path. On a straight path Left or Right moves one lane toward that side, for example around a tall stone idol. Up jumps over low logs and gaps; Down slides under red-marked beams. Jump and slide cannot overlap. Run as far as you can; coins are collected automatically. The game does not pause while you think. You receive one current native game image. Reply with one legal key only; no explanation or plan.\nWhat is the next action?",
+      "images": [
+        "media/prompts/templerun_codex-0.png"
+      ],
+      "imageFirst": true,
+      "action": "wait"
+    },
+    {
+      "id": "threejs_tetris",
+      "system": "You control a real-time falling-block game from one current screenshot. Reply with one JSON object containing think (brief string) and keys (nonempty list of at most12 physical keys). Space must be the only key when dropping. No Markdown.",
+      "prompt": "Game: Tetris (Three.js 3D). The well has 6 cells along X, 6 along Z, and 12 high along Y. Y increases upwards. Keep clearing complete horizontal 6 by 6 layer: all 36 cells must be filled. W/A/S/D move along the displayed camera axes. Q/E/R rotate 90 degrees around the block origin on X/Y/Z respectively. Space hard-drops and locks. No wall kicks, hold, or soft drop. Gravity lowers the piece one cell each second. A valid movement or rotation restarts that timer. The next spawn position and orientation are random and not yet visible. The game continues during inference. Each key is a separate tap,100ms apart. Adjust and inspect again before submitting Space alone. Legal keys: W,A,S,D,Q,E,R,Space.\nEarlier model proposals (requested keys, not guaranteed execution): []\nDecide from the current screenshot.",
+      "images": [
+        "media/prompts/threejs_tetris-0.png"
+      ],
+      "imageFirst": true,
+      "action": "{\"keys\": [\"Q\"]}"
+    },
+    {
+      "id": "whg",
+      "system": "You are a real-time game-playing agent. You see frames of a game and must choose the keyboard or mouse input for this moment.\n\nInputs are named after physical keys and mouse controls (the instruction says which subset is legal in this game and what each one does there):\n  Up, Down, Left, Right - the arrow keys\n  Space                 - the space bar\n  LMB                   - the left mouse button\n  Mouse                 - move the mouse by dx, dy pixels (given as extra fields)\n  wait                  - press nothing this moment; a key you were holding is released\n\nFor a one-word game, reply with exactly one legal key name or wait: it is the input for the coming control cycle, and the game's instruction says whether that key is tapped or held. For a game that asks for a plan, reply with intervals <offset>-<until> <keys> separated by \";\": keys joined with \"+\" are held together during [offset, until), wait holds nothing, and none is an empty plan. For example, 18-20 Up+Right;21-24 Down holds both arrows during the first interval; separate intervals do not overlap. Use only the combinations and extra fields allowed by that game's instruction.\n\nThe game does not pause while you think, so answer for the situation as it will be a moment from now, not as it was when the frame was taken.\n\nReply with exactly one legal key name or wait for a one-word game. Only when the instruction asks for a plan, reply with that plan line and nothing else.",
+      "prompt": "Game: The World's Hardest Game. This is a one-word game. Legal keys: Up, Down, Left, Right, Up+Left, Up+Right, Down+Left, Down+Right, wait. Each answer holds those arrows for 400 ms: one arrow moves the red square that way and a pair moves it diagonally. wait presses nothing for 400 ms. Collect every yellow coin and then reach the green goal without touching a blue dot. Green checkpoints save progress; touching a blue dot sends you back to the last checkpoint and unsaved coins return. Line the whole square up with openings instead of pushing into walls. The game does not pause while you think. You receive one current native game image. Reply with one legal key only; no explanation or plan.\nWhat is the next action?",
+      "images": [
+        "media/prompts/whg-0.png"
+      ],
+      "imageFirst": true,
+      "action": "Down+Right"
+    },
+    {
+      "id": "whg2",
+      "system": "You are a real-time game-playing agent. You see frames of a game and must choose the keyboard or mouse input for this moment.\n\nInputs are named after physical keys and mouse controls (the instruction says which subset is legal in this game and what each one does there):\n  Up, Down, Left, Right - the arrow keys\n  Space                 - the space bar\n  LMB                   - the left mouse button\n  Mouse                 - move the mouse by dx, dy pixels (given as extra fields)\n  wait                  - press nothing this moment; a key you were holding is released\n\nFor a one-word game, reply with exactly one legal key name or wait: it is the input for the coming control cycle, and the game's instruction says whether that key is tapped or held. For a game that asks for a plan, reply with intervals <offset>-<until> <keys> separated by \";\": keys joined with \"+\" are held together during [offset, until), wait holds nothing, and none is an empty plan. For example, 18-20 Up+Right;21-24 Down holds both arrows during the first interval; separate intervals do not overlap. Use only the combinations and extra fields allowed by that game's instruction.\n\nThe game does not pause while you think, so answer for the situation as it will be a moment from now, not as it was when the frame was taken.\n\nReply with exactly one legal key name or wait for a one-word game. Only when the instruction asks for a plan, reply with that plan line and nothing else.",
+      "prompt": "Game: The World's Hardest Game 2. This is a one-word game. Legal keys: Up, Down, Left, Right, Up+Left, Up+Right, Down+Left, Down+Right, wait. Each answer holds those arrows for 400 ms: one arrow moves the red square that way and a pair moves it diagonally. wait presses nothing for 400 ms. Collect the number of yellow coins the task asks for without touching a moving hazard; finishing the whole level is not required. Checkpoints save progress; touching a hazard sends you back to the last checkpoint. The game does not pause while you think. You receive one current native game image. Reply with one legal key only; no explanation or plan.\nWhat is the next action?",
+      "images": [
+        "media/prompts/whg2-0.png"
+      ],
+      "imageFirst": true,
+      "action": "Right"
     }
   ],
   "captures": {
@@ -17736,5 +17815,1303 @@ window.gameplayData = {
         8.03774
       ]
     }
-  ]
+  ],
+  "diagnostic": {
+    "mc_ood": "media/prompts/mc_ood-diagnostic.png"
+  },
+  "profiles": {
+    "flappy": {
+      "play": [
+        "小鸟不断下落。按空格扇翅上升，松开后让它回落，从上下两根水管之间穿过。",
+        "The bird falls between flaps. Tap Space to climb, then let it drop through the gap between the pipes."
+      ],
+      "unit": [
+        "最高过管数",
+        "Pipes passed"
+      ],
+      "rule": [
+        "过管数 ÷ 10，最高 1 分",
+        "Pipes ÷ 10, capped at 1"
+      ],
+      "source": "paired",
+      "seed": 20014,
+      "game": 0,
+      "goal": 10,
+      "rows": [
+        [
+          4,
+          0.4
+        ],
+        [
+          10,
+          1.0
+        ]
+      ],
+      "genre": [
+        "街机操作",
+        "Arcade"
+      ],
+      "turnBased": false,
+      "reward": [
+        "每多过一根管道得 +0.10，过完 10 根后封顶。",
+        "Each pipe adds 0.10, up to ten pipes."
+      ]
+    },
+    "dino": {
+      "play": [
+        "恐龙自动向前跑。跳过仙人掌，按住下键躲过飞鸟。速度越快，留给起跳的时间越短。",
+        "The dinosaur runs automatically. Jump over cacti and hold Down to duck under birds. As speed rises, the jump window shrinks."
+      ],
+      "unit": [
+        "最高分",
+        "Best score"
+      ],
+      "rule": [
+        "最高分 ÷ 1,000，最高 1 分",
+        "Best score ÷ 1,000, capped at 1"
+      ],
+      "source": "paired",
+      "seed": 930024,
+      "game": 2,
+      "goal": 1000,
+      "rows": [
+        [
+          230,
+          0.23
+        ],
+        [
+          538,
+          0.538
+        ]
+      ],
+      "genre": [
+        "平台跳跃",
+        "Platformer"
+      ],
+      "turnBased": false,
+      "reward": [
+        "每步新增分数 ÷ 1,000，进度上限为 1。",
+        "Points gained ÷ 1,000. Progress caps at 1."
+      ]
+    },
+    "templerun": {
+      "play": [
+        "角色自动向前跑。到路口时左右转弯，在直道上跳过断桥或滑过低矮障碍。",
+        "The runner moves forward automatically. Turn at junctions, jump gaps and slide under low obstacles."
+      ],
+      "unit": [
+        "游戏分数",
+        "Game points"
+      ],
+      "rule": [
+        "游戏分数 ÷ 20,000，最高 1 分。另验时序与停止原因",
+        "Points ÷ 20,000, capped at 1. Timing and stop conditions are checked separately"
+      ],
+      "source": "paired",
+      "seed": 1008,
+      "game": 1,
+      "goal": 20000,
+      "rows": [
+        [
+          3014,
+          0.1507
+        ],
+        [
+          15651,
+          0.78255
+        ]
+      ],
+      "genre": [
+        "三维避障与采集",
+        "3D navigation & collection"
+      ],
+      "turnBased": false,
+      "reward": [
+        "每步新增分数 ÷ 20,000，进度上限为 1。",
+        "Points gained ÷ 20,000. Progress caps at 1."
+      ]
+    },
+    "cubefield": {
+      "play": [
+        "飞船持续向前飞行。观察远处方块间的空隙，提前左右转向，尽量飞得更远。",
+        "The ship flies forward continuously. Spot gaps in the cubes ahead and steer left or right before they close."
+      ],
+      "unit": [
+        "游戏分数",
+        "Game points"
+      ],
+      "rule": [
+        "游戏分数 ÷ 150,000，最高 1 分",
+        "Points ÷ 150,000, capped at 1"
+      ],
+      "source": "paired",
+      "seed": 3822,
+      "game": 5,
+      "goal": 150000,
+      "rows": [
+        [
+          69469,
+          0.4631266666666667
+        ],
+        [
+          150028,
+          1.0
+        ]
+      ],
+      "genre": [
+        "三维避障与采集",
+        "3D navigation & collection"
+      ],
+      "turnBased": false,
+      "reward": [
+        "每步新增分数 ÷ 150,000，进度上限为 1。",
+        "Points gained ÷ 150,000. Progress caps at 1."
+      ]
+    },
+    "tetris": {
+      "play": [
+        "方块持续下落。移动并旋转方块来填满横行，整行消除后就能腾出空间。",
+        "Move and rotate falling pieces to fill rows. A full row disappears, freeing space for the next piece."
+      ],
+      "unit": [
+        "消行数",
+        "Lines cleared"
+      ],
+      "rule": [
+        "本次模型评测按消行数 ÷ 60 计分，最高 1 分",
+        "For this evaluation, lines ÷ 60, capped at 1"
+      ],
+      "source": "paired",
+      "seed": 42011,
+      "game": 3,
+      "goal": 60,
+      "rows": [
+        [
+          20,
+          0.3333333333333333
+        ],
+        [
+          43,
+          0.7166666666666667
+        ]
+      ],
+      "genre": [
+        "棋盘益智",
+        "Board & puzzle"
+      ],
+      "turnBased": false,
+      "reward": [
+        "每消一行得 1/60，累计 60 行后封顶。",
+        "Each line adds 1/60, up to 60 lines."
+      ]
+    },
+    "pacman": {
+      "play": [
+        "在迷宫岔路口选择方向，沿途吃豆并避开幽灵。吃下能量豆后可短暂追击幽灵。",
+        "Choose turns in the maze to eat pellets and avoid ghosts. A power pellet lets you chase ghosts for a short time."
+      ],
+      "unit": [
+        "单命最高分",
+        "Best single-life score"
+      ],
+      "rule": [
+        "单命最高分 ÷ 6,000，最高 1 分",
+        "Best single-life score ÷ 6,000, capped at 1"
+      ],
+      "source": "paired",
+      "seed": 932001,
+      "game": 4,
+      "goal": 6000,
+      "rows": [
+        [
+          1780,
+          0.2966666666666667
+        ],
+        [
+          4180,
+          0.6966666666666667
+        ]
+      ],
+      "genre": [
+        "街机操作",
+        "Arcade"
+      ],
+      "turnBased": false,
+      "reward": [
+        "每步新增分数 ÷ 6,000，进度上限为 1。",
+        "Points gained ÷ 6,000. Progress caps at 1."
+      ]
+    },
+    "mario": {
+      "play": [
+        "向右跑，跳过地坑或踩在敌人头上。根据助跑速度选择起跳点，抵达关底旗杆。",
+        "Run right, leap across pits and land on enemies. Match the takeoff point to running speed to reach the flagpole."
+      ],
+      "unit": [
+        "原生进度指标",
+        "Native progress"
+      ],
+      "rule": [
+        "最高进度指标 ÷ 100，抓旗记满分。该指标受滚屏影响，不等于地图距离百分比",
+        "Best progress indicator ÷ 100. Reaching the flag earns full credit. Scrolling affects this indicator"
+      ],
+      "source": "oracle",
+      "rows": [
+        [
+          60,
+          1.0
+        ]
+      ],
+      "event": [
+        "本局抓旗",
+        "Flag reached"
+      ],
+      "genre": [
+        "平台跳跃",
+        "Platformer"
+      ],
+      "turnBased": false,
+      "reward": [
+        "存活时最远横坐标的增量 ÷ 6,320，进度上限为 1。",
+        "Gain in the furthest x-position reached alive ÷ 6,320, capped at full progress."
+      ]
+    },
+    "astray": {
+      "play": [
+        "用方向键让小球滚向迷宫右上角的出口。小球会沿原方向滑行，转弯前要提前减速。",
+        "Roll the ball to the upper-right exit. Momentum carries it forward, so brake before turning into a new corridor."
+      ],
+      "unit": [
+        "通过关卡",
+        "Levels cleared"
+      ],
+      "rule": [
+        "离开迷宫得 1 分，否则为 0",
+        "Exit the maze for 1, otherwise 0"
+      ],
+      "source": "oracle",
+      "rows": [
+        [
+          1,
+          1.0
+        ]
+      ],
+      "genre": [
+        "三维避障与采集",
+        "3D navigation & collection"
+      ],
+      "turnBased": false,
+      "reward": [
+        "按到出口的最短路程缩短量计奖，最多 0.5。通关另计用时奖励。",
+        "Shortening the path to the exit earns up to 0.5. Finishing adds a time bonus."
+      ]
+    },
+    "boxel_rebound": {
+      "play": [
+        "方块自动向前移动。把握起跳时机，越过尖刺和断层，落在下一段平台上。",
+        "The block moves forward automatically. Time each jump to clear spikes and gaps and land on the next platform."
+      ],
+      "unit": [
+        "完成进度",
+        "Course progress"
+      ],
+      "rule": [
+        "进度 ÷ 本题目标。完整通关任务还需确认过关",
+        "Progress ÷ task target. Full clears also require a confirmed finish"
+      ],
+      "source": "oracle",
+      "rows": [
+        [
+          0.5004,
+          1.0
+        ]
+      ],
+      "goal": 0.5,
+      "genre": [
+        "平台跳跃",
+        "Platformer"
+      ],
+      "turnBased": false,
+      "reward": null
+    },
+    "breakout": {
+      "play": [
+        "左右移动挡板接住下落的小球，让它反弹击碎上方的砖块。漏接会损失一次机会。",
+        "Move the paddle under the falling ball to bounce it into the bricks. Missing the ball costs a life."
+      ],
+      "unit": [
+        "接球次数",
+        "Paddle catches"
+      ],
+      "rule": [
+        "清空砖块并获胜得 1 分。接球次数单独记录",
+        "Clear all bricks and win for 1. Catches are recorded separately"
+      ],
+      "source": "oracle",
+      "rows": [
+        [
+          22,
+          1.0
+        ]
+      ],
+      "event": [
+        "清空砖块",
+        "All bricks cleared"
+      ],
+      "genre": [
+        "街机操作",
+        "Arcade"
+      ],
+      "turnBased": false,
+      "reward": [
+        "每接住一次球得 +0.05，累计奖励可超过 1。",
+        "Each paddle catch adds 0.05. The total can exceed 1."
+      ]
+    },
+    "captaincallisto": {
+      "play": [
+        "在立体平台间移动和跳跃，沿路捡起金币。落脚时要避开平台边缘，防止坠落。",
+        "Jump between platforms to pick up coins. Aim for a safe landing away from the edges."
+      ],
+      "unit": [
+        "金币",
+        "Coins"
+      ],
+      "rule": [
+        "最多金币数 ÷ 目标。成功还要求存活",
+        "Best coin count ÷ target. Success also requires survival"
+      ],
+      "source": "oracle",
+      "rows": [
+        [
+          6,
+          1.0
+        ]
+      ],
+      "goal": 6,
+      "genre": [
+        "平台跳跃",
+        "Platformer"
+      ],
+      "turnBased": false,
+      "reward": null
+    },
+    "core_ball": {
+      "play": [
+        "中央圆球不停旋转。瞄准两根球针间的空隙发射新球，避免碰到已插入的球。",
+        "The center rotates continuously. Fire a new pin through a gap without hitting the pins already attached."
+      ],
+      "unit": [
+        "插球数",
+        "Pins placed"
+      ],
+      "rule": [
+        "插球数 ÷ 目标，通关还需游戏确认获胜",
+        "Pins placed ÷ target. A clear also requires a confirmed win"
+      ],
+      "source": "oracle",
+      "rows": [
+        [
+          20,
+          1.0
+        ]
+      ],
+      "goal": 20.0,
+      "genre": [
+        "街机操作",
+        "Arcade"
+      ],
+      "turnBased": false,
+      "reward": null
+    },
+    "doodle_jump": {
+      "play": [
+        "角色落到平台后自动弹起。左右移动调整落点，借连续弹跳爬得更高，避免跌出画面。",
+        "The character bounces on landing. Steer left or right toward the next platform and keep climbing without falling off-screen."
+      ],
+      "unit": [
+        "原生分数",
+        "Game points"
+      ],
+      "rule": [
+        "分数达标、角色存活且因达标结束才得 1 分",
+        "Score 1 only if the target is reached while alive and ends the run"
+      ],
+      "source": "oracle",
+      "rows": [
+        [
+          5149,
+          0.0
+        ]
+      ],
+      "event": [
+        "跌落结束",
+        "Fell"
+      ],
+      "genre": [
+        "平台跳跃",
+        "Platformer"
+      ],
+      "turnBased": false,
+      "reward": [
+        "每步新增分数 ÷ 1,000，累计奖励可超过 1。",
+        "Points gained ÷ 1,000. The total can exceed 1."
+      ]
+    },
+    "edge_surf": {
+      "play": [
+        "控制冲浪者顺流而下。转向避开礁石、漂木和海怪，在撞上障碍前找到下一条通路。",
+        "Surf downstream. Steer around rocks, logs and the sea monster to keep the run going."
+      ],
+      "unit": [
+        "终局分数",
+        "Final points"
+      ],
+      "rule": [
+        "终局分数 ÷ 目标。成功还需核对停止原因",
+        "Final points ÷ target. Success also depends on the stop reason"
+      ],
+      "source": "oracle",
+      "rows": [
+        [
+          200,
+          1
+        ]
+      ],
+      "goal": 200,
+      "genre": [
+        "街机操作",
+        "Arcade"
+      ],
+      "turnBased": false,
+      "reward": null
+    },
+    "fireboy_watergirl": {
+      "play": [
+        "交替控制两名角色跳上平台、踩下开关。避开各自不能接触的液体，分别走到对应出口。",
+        "Switch between the two characters to jump and trigger switches. Avoid unsafe pools and guide each to the matching exit."
+      ],
+      "unit": [
+        "双角色进度",
+        "Progress per character"
+      ],
+      "rule": [
+        "先求同一次尝试里两个角色的平均进度，再取各次最高值",
+        "Average both characters’ progress within an attempt, then take the best attempt"
+      ],
+      "source": "oracle",
+      "rows": [
+        [
+          "10 + 10",
+          1.0
+        ]
+      ],
+      "event": [
+        "两人各达目标",
+        "Both goals met"
+      ],
+      "genre": [
+        "平台跳跃",
+        "Platformer"
+      ],
+      "turnBased": false,
+      "reward": null
+    },
+    "flutter_tetris": {
+      "play": [
+        "在方块落定前横移或旋转，让不同形状互相填补空隙。铺满一行即可消除。",
+        "Slide or rotate each falling piece to fill gaps before it locks. Complete a row to clear it."
+      ],
+      "unit": [
+        "消行数",
+        "Lines cleared"
+      ],
+      "rule": [
+        "消行数 ÷ 本局目标。此处使用 60 行长局配置",
+        "Lines ÷ episode target. This long-run example uses 60 lines"
+      ],
+      "source": "oracle",
+      "rows": [
+        [
+          33,
+          0.55
+        ]
+      ],
+      "event": [
+        "游戏分 165",
+        "165 game points"
+      ],
+      "genre": [
+        "棋盘益智",
+        "Board & puzzle"
+      ],
+      "turnBased": false,
+      "reward": null
+    },
+    "game2048": {
+      "play": [
+        "每回合选一个方向，所有数字块一起滑动。相同数字相撞时合并翻倍，给新方块留出空格。",
+        "Slide all tiles in one direction per turn. Equal tiles merge and double, freeing space for new tiles."
+      ],
+      "unit": [
+        "合并分数",
+        "Merge points"
+      ],
+      "rule": [
+        "按题目指定的最大方块或游戏分数判定，达标得 1 分",
+        "Reach the requested tile or score for 1"
+      ],
+      "source": "sft",
+      "seed": "30001",
+      "rows": [
+        [
+          120.0,
+          1.0
+        ]
+      ],
+      "genre": [
+        "棋盘益智",
+        "Board & puzzle"
+      ],
+      "turnBased": true,
+      "reward": [
+        "本次合并获得的分数 ÷ 1,024，累计奖励可超过 1。",
+        "Merge points gained ÷ 1,024. The total can exceed 1."
+      ]
+    },
+    "gentlemans": {
+      "play": [
+        "在有限的生命内跳过障碍、跨上平台。规划落脚点，尽可能多地收集金币。",
+        "Clear obstacles and jump onto platforms. Pick landing spots that let you gather coins before running out of lives."
+      ],
+      "unit": [
+        "累计金币",
+        "Coins collected"
+      ],
+      "rule": [
+        "累计金币数 ÷ 本局目标",
+        "Coins collected ÷ target"
+      ],
+      "source": "oracle",
+      "rows": [
+        [
+          1,
+          1.0
+        ]
+      ],
+      "goal": 1,
+      "genre": [
+        "平台跳跃",
+        "Platformer"
+      ],
+      "turnBased": false,
+      "reward": null
+    },
+    "geodash": {
+      "play": [
+        "方块匀速向右移动。跳过尖刺，落到台阶顶部，撞到台阶侧面也会失败。",
+        "The cube moves right at a fixed speed. Jump over spikes and land on top of blocks. Hitting a block from the side ends the run."
+      ],
+      "unit": [
+        "原生分数",
+        "Game points"
+      ],
+      "rule": [
+        "游戏分数 ÷ 目标。达到分数目标未必已经通关",
+        "Points ÷ target. The target may come before the finish"
+      ],
+      "source": "oracle",
+      "rows": [
+        [
+          50,
+          1.0
+        ]
+      ],
+      "goal": 50,
+      "genre": [
+        "平台跳跃",
+        "Platformer"
+      ],
+      "turnBased": false,
+      "reward": null
+    },
+    "goldminer": {
+      "play": [
+        "钩爪来回摆动。对准金块后放钩，等待收回，在倒计时结束前攒够目标收入。",
+        "Wait for the hook to swing toward gold, release it and let it reel in. Reach the earnings target before time runs out."
+      ],
+      "unit": [
+        "最高收入",
+        "Peak earnings"
+      ],
+      "rule": [
+        "最高收入 ÷ 目标，获胜记满分",
+        "Peak earnings ÷ target. Winning gives full credit"
+      ],
+      "source": "oracle",
+      "rows": [
+        [
+          3004.0,
+          1.0
+        ]
+      ],
+      "goal": 2200.0,
+      "genre": [
+        "街机操作",
+        "Arcade"
+      ],
+      "turnBased": false,
+      "reward": [
+        "最高收入的增量 ÷ 本局收入目标，进度上限为 1。",
+        "Increase in best earnings ÷ target. Progress caps at 1."
+      ]
+    },
+    "hextris": {
+      "play": [
+        "旋转中央六边形，让落下的色块与同色块相连并消除。防止色块堆到外圈。",
+        "Rotate the central hexagon to connect and clear matching colors. Keep the stacks inside the outer boundary."
+      ],
+      "unit": [
+        "最高分",
+        "Best points"
+      ],
+      "rule": [
+        "多次尝试中的最高分 ÷ 目标",
+        "Best attempt score ÷ target"
+      ],
+      "source": "oracle",
+      "rows": [
+        [
+          508,
+          1.0
+        ]
+      ],
+      "goal": 500,
+      "genre": [
+        "棋盘益智",
+        "Board & puzzle"
+      ],
+      "turnBased": false,
+      "reward": null
+    },
+    "mc_ood": {
+      "play": [
+        "在第一人称沙盒中寻找资源，按任务要求组合多个目标。完成收集时还要满足环境限制并存活。",
+        "Explore a first-person sandbox and combine several objectives. Gather the required resources while staying alive and meeting the constraints."
+      ],
+      "unit": [
+        "任务进度",
+        "Objective progress"
+      ],
+      "rule": [
+        "取单次尝试中的最高目标进度，成功还需满足约束并存活",
+        "Best objective progress in one attempt. Success requires survival and all constraints"
+      ],
+      "genre": [
+        "三维避障与采集",
+        "3D navigation & collection"
+      ],
+      "turnBased": false,
+      "reward": null
+    },
+    "minecraft": {
+      "play": [
+        "以第一人称移动和转动视角，找到指定材料，瞄准方块开采并收集掉落的物品。",
+        "Move and look around in first person. Find the requested material, aim at blocks, mine them and collect the drops."
+      ],
+      "unit": [
+        "物品数",
+        "Items collected"
+      ],
+      "rule": [
+        "单次尝试的最多物品数 ÷ 目标",
+        "Most items collected in one attempt ÷ target"
+      ],
+      "source": "oracle",
+      "rows": [
+        [
+          20,
+          1.0
+        ]
+      ],
+      "goal": 20,
+      "genre": [
+        "三维避障与采集",
+        "3D navigation & collection"
+      ],
+      "turnBased": false,
+      "reward": null
+    },
+    "minesweeper": {
+      "play": [
+        "数字表示周围八格中的地雷数。每回合根据已知数字翻开安全格，或给疑似地雷插旗。",
+        "Each number counts mines in the eight neighboring cells. Use the clues to uncover a safe square or flag a suspected mine on each turn."
+      ],
+      "unit": [
+        "安全翻格纪录",
+        "Best safe reveals"
+      ],
+      "rule": [
+        "达到本题的安全格或正确插旗目标得 1 分",
+        "Meet the requested reveal or flag target for 1"
+      ],
+      "source": "sft",
+      "seed": "61400",
+      "rows": [
+        [
+          16.0,
+          0.0
+        ]
+      ],
+      "genre": [
+        "棋盘益智",
+        "Board & puzzle"
+      ],
+      "turnBased": true,
+      "reward": [
+        "安全格纪录或净正确插旗纪录的增量，除以对应总数。",
+        "Gain in best safe reveals or net correct flags, divided by safe cells or mines."
+      ]
+    },
+    "monkeymart": {
+      "play": [
+        "在商店各区域之间移动，采收商品、补充货架，再到收银台收款。及时补货才能持续赚取收入。",
+        "Move between stations to harvest goods, restock shelves and collect payments at the till. Keep goods available for shoppers."
+      ],
+      "unit": [
+        "累计收入",
+        "Total earnings"
+      ],
+      "rule": [
+        "累计赚取金额 ÷ 目标，消费不扣减该指标",
+        "Total earnings ÷ target. Spending does not reduce this metric"
+      ],
+      "source": "oracle",
+      "rows": [
+        [
+          30,
+          1.0
+        ]
+      ],
+      "goal": 30,
+      "genre": [
+        "三维避障与采集",
+        "3D navigation & collection"
+      ],
+      "turnBased": false,
+      "reward": null
+    },
+    "ns_shaft": {
+      "play": [
+        "平台不断上升，角色只能左右移动。找准缺口往下落，避开带刺的平台和天花板。",
+        "Platforms rise toward a spiked ceiling. Move sideways to drop through gaps and land on safe platforms."
+      ],
+      "unit": [
+        "最长存活（秒）",
+        "Best survival (s)"
+      ],
+      "rule": [
+        "单次最长游戏内存活时间 ÷ 目标时间",
+        "Longest in-game survival in one attempt ÷ target time"
+      ],
+      "source": "oracle",
+      "rows": [
+        [
+          6.015,
+          1.0
+        ]
+      ],
+      "goal": 6.0,
+      "genre": [
+        "平台跳跃",
+        "Platformer"
+      ],
+      "turnBased": false,
+      "reward": null
+    },
+    "ovo": {
+      "play": [
+        "通过跳跃、滑行和蹬墙越过陷阱。根据关卡目标，抵达终点或跳到金币所在位置。",
+        "Jump, slide and wall-jump past traps. Reach the exit or grab a coin, depending on the level objective."
+      ],
+      "unit": [
+        "到达关卡",
+        "Level reached"
+      ],
+      "rule": [
+        "按题目要求完成晋级或收币得 1 分",
+        "Complete the level or coin objective for 1"
+      ],
+      "source": "oracle",
+      "rows": [
+        [
+          3,
+          1.0
+        ]
+      ],
+      "genre": [
+        "平台跳跃",
+        "Platformer"
+      ],
+      "turnBased": false,
+      "reward": [
+        "接近目标最多得 0.5，抵达出口或收集金币后另计用时奖励。",
+        "Approaching the target earns up to 0.5. Reaching the exit or coin adds a time bonus."
+      ]
+    },
+    "restless_wing": {
+      "play": [
+        "左右控制小鸟移动，按上键滑翔。利用滑翔调整落点，绕开障碍并碰到关底的吐司。",
+        "Steer the bird and press Up to glide. Adjust the landing point to avoid hazards and reach the toast."
+      ],
+      "unit": [
+        "最高关卡",
+        "Level reached"
+      ],
+      "rule": [
+        "关卡编号前进一关得 1 分",
+        "Advance one level for 1"
+      ],
+      "source": "oracle",
+      "rows": [
+        [
+          6,
+          1.0
+        ]
+      ],
+      "genre": [
+        "平台跳跃",
+        "Platformer"
+      ],
+      "turnBased": false,
+      "reward": null
+    },
+    "rocketleague": {
+      "play": [
+        "驾驶赛车追上足球，调整车头和接触角度，把球撞进对方球门，同时守住己方球门。",
+        "Drive toward the ball, line up the angle of impact and knock it into the opposing goal while defending your own."
+      ],
+      "unit": [
+        "最多进球",
+        "Best goal count"
+      ],
+      "rule": [
+        "己方最多进球数 ÷ 目标。零失球另行记录",
+        "Best goal count ÷ target. A clean sheet is tracked separately"
+      ],
+      "source": "oracle",
+      "rows": [
+        [
+          1,
+          1.0
+        ]
+      ],
+      "goal": 1,
+      "genre": [
+        "三维避障与采集",
+        "3D navigation & collection"
+      ],
+      "turnBased": false,
+      "reward": null
+    },
+    "run3": {
+      "play": [
+        "沿太空隧道向前跑，跳过地板缺口。前路断开时可以跑上侧壁，切换到新的落脚面。",
+        "Run through a space tunnel and jump gaps in the floor. Move onto a side wall when the current path ends."
+      ],
+      "unit": [
+        "最远距离",
+        "Best distance"
+      ],
+      "rule": [
+        "无限模式最远距离 ÷ 目标距离",
+        "Best endless-mode distance ÷ target"
+      ],
+      "source": "oracle",
+      "rows": [
+        [
+          50,
+          1.0
+        ]
+      ],
+      "goal": 50,
+      "genre": [
+        "三维避障与采集",
+        "3D navigation & collection"
+      ],
+      "turnBased": false,
+      "reward": null
+    },
+    "sml": {
+      "play": [
+        "向右跑，跳过地坑或踩倒敌人。落地后松开跳跃键，才能再次起跳。",
+        "Run right, leap over gaps and stomp enemies. Release the jump key after landing to jump again."
+      ],
+      "unit": [
+        "前进距离",
+        "Forward distance"
+      ],
+      "rule": [
+        "相对出生点的最远距离 ÷ 2,351。通关直接记满分",
+        "Farthest advance from spawn ÷ 2,351. Clearing the level gives full credit"
+      ],
+      "source": "oracle",
+      "rows": [
+        [
+          1253.0,
+          0.5329646958740961
+        ]
+      ],
+      "genre": [
+        "平台跳跃",
+        "Platformer"
+      ],
+      "turnBased": false,
+      "reward": null
+    },
+    "snake": {
+      "play": [
+        "蛇持续前进。转向吃掉苹果，每吃一个身体就会变长。规划下一次转向，避免撞墙或咬到自己。",
+        "Steer the moving snake toward apples. Each apple lengthens its body, so plan turns to avoid walls and its own tail."
+      ],
+      "unit": [
+        "最多苹果数",
+        "Best apple count"
+      ],
+      "rule": [
+        "最多苹果数 ÷ 20",
+        "Best apple count ÷ 20"
+      ],
+      "source": "oracle",
+      "rows": [
+        [
+          20,
+          1.0
+        ]
+      ],
+      "genre": [
+        "街机操作",
+        "Arcade"
+      ],
+      "turnBased": false,
+      "reward": [
+        "每多吃一个苹果得 +0.05，吃完 20 个后封顶。",
+        "Each apple adds 0.05, up to 20 apples."
+      ]
+    },
+    "stack": {
+      "play": [
+        "方块在塔顶来回滑动。对齐后按键放下，超出塔身的部分会切掉，使下次落点变窄。",
+        "Drop the sliding block over the tower. The overhang is cut away, leaving a narrower target for the next block."
+      ],
+      "unit": [
+        "成功叠块",
+        "Blocks stacked"
+      ],
+      "rule": [
+        "成功叠块数 ÷ 目标。成功还要求零失误",
+        "Blocks stacked ÷ target. Success also requires zero misses"
+      ],
+      "source": "oracle",
+      "rows": [
+        [
+          10,
+          1.0
+        ]
+      ],
+      "goal": 10.0,
+      "genre": [
+        "街机操作",
+        "Arcade"
+      ],
+      "turnBased": false,
+      "reward": null
+    },
+    "templerun_codex": {
+      "play": [
+        "角色沿神庙道路自动奔跑。路口及时转向，途中跳跃或滑行避障，同时完成距离和金币目标。",
+        "Turn at junctions and jump or slide past hazards as the runner moves forward. Meet the distance and coin objectives."
+      ],
+      "unit": [
+        "前进距离",
+        "Distance"
+      ],
+      "rule": [
+        "距离 ÷ 目标，成功还要检查存活、转弯和金币",
+        "Distance ÷ target. Success also checks survival, turns and coins"
+      ],
+      "source": "oracle",
+      "rows": [
+        [
+          220.06,
+          1.0
+        ]
+      ],
+      "goal": 220,
+      "genre": [
+        "三维避障与采集",
+        "3D navigation & collection"
+      ],
+      "turnBased": false,
+      "reward": null
+    },
+    "threejs_tetris": {
+      "play": [
+        "在三维空间中平移和旋转下落的方块。把同一高度的整层铺满，即可消除这一层。",
+        "Move and rotate falling pieces in three dimensions. Fill every cell at one height to clear the entire layer."
+      ],
+      "unit": [
+        "消层数",
+        "Layers cleared"
+      ],
+      "rule": [
+        "消层数 ÷ 本局目标。此示例的目标为 17 层",
+        "Layers ÷ episode target. This example uses 17 layers"
+      ],
+      "source": "oracle",
+      "rows": [
+        [
+          17,
+          1.0
+        ]
+      ],
+      "event": [
+        "游戏分 482",
+        "482 game points"
+      ],
+      "genre": [
+        "棋盘益智",
+        "Board & puzzle"
+      ],
+      "turnBased": false,
+      "reward": null
+    },
+    "tinystrike": {
+      "play": [
+        "用键盘移动、鼠标瞄准。利用掩体避开来袭火力，找到射击机会，击败第一名守卫并存活。",
+        "Move with the keyboard and aim with the mouse. Use cover, line up a shot and defeat the first guard while staying alive."
+      ],
+      "unit": [
+        "首名守卫与存活状态",
+        "First guard and survival"
+      ],
+      "rule": [
+        "击败第一名守卫且存活得 1 分",
+        "Defeat the first guard and survive for 1"
+      ],
+      "genre": [
+        "射击 FPS",
+        "FPS"
+      ],
+      "turnBased": false,
+      "reward": null
+    },
+    "vex3": {
+      "play": [
+        "控制角色奔跑、跳跃和滑铲，越过尖刺与移动机关。依次触发检查点，再前往出口。",
+        "Run, jump and slide past spikes and moving traps. Activate checkpoints along the way to the exit."
+      ],
+      "unit": [
+        "最高检查点数",
+        "Best checkpoints"
+      ],
+      "rule": [
+        "最高检查点数 ÷ 目标。部分任务还要求抵达出口",
+        "Best checkpoint count ÷ target. Some tasks also require the exit"
+      ],
+      "source": "oracle",
+      "rows": [
+        [
+          3,
+          0.5
+        ]
+      ],
+      "goal": 6,
+      "event": [
+        "未到达出口",
+        "Exit missed"
+      ],
+      "genre": [
+        "平台跳跃",
+        "Platformer"
+      ],
+      "turnBased": false,
+      "reward": [
+        "每新增一个检查点或触发出口，得 1 ÷（检查点总数 + 1）。",
+        "Each new checkpoint or exit adds 1 ÷ (total checkpoints + 1)."
+      ]
+    },
+    "vizdoom": {
+      "play": [
+        "以第一人称移动并转向。让敌人进入准星后开火，按当前场景要求完成击杀或其他目标。",
+        "Move and turn in first person. Line up the target before firing and complete the objective for the current scenario."
+      ],
+      "unit": [
+        "击杀数",
+        "Kills"
+      ],
+      "rule": [
+        "本场景按成功与否记 1 或 0。其他场景可直接返回击杀分或原始奖励",
+        "This scenario uses binary success. Others can return raw frags or reward"
+      ],
+      "source": "oracle",
+      "rows": [
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "genre": [
+        "射击 FPS",
+        "FPS"
+      ],
+      "turnBased": false,
+      "reward": null
+    },
+    "whackamole": {
+      "play": [
+        "地鼠从不同洞口短暂探头。趁它缩回前点击对应格子得分，误点炸弹会扣分。",
+        "Moles appear briefly in different holes. Click the matching cell before the mole hides. Hitting a bomb costs points."
+      ],
+      "unit": [
+        "首回合净命中",
+        "First-round net hits"
+      ],
+      "rule": [
+        "首回合净命中 ÷ 20，限制在 0–1。未完成回合记 0",
+        "First-round net hits ÷ 20, clipped to [0, 1]. An unfinished round scores 0"
+      ],
+      "source": "sft",
+      "seed": "1000",
+      "rows": [
+        [
+          28.0,
+          1.0
+        ]
+      ],
+      "genre": [
+        "街机操作",
+        "Arcade"
+      ],
+      "turnBased": false,
+      "reward": [
+        "净命中数变化量 ÷ 20，误击炸弹会扣分。",
+        "Change in net hits ÷ 20. Bombs subtract points."
+      ]
+    },
+    "whg": {
+      "play": [
+        "用方向键控制红色方块。观察移动障碍的周期，抓住空隙穿过危险区域，抵达终点。",
+        "Steer the red square through moving obstacles. Watch their cycles and cross when a gap opens to reach the finish."
+      ],
+      "unit": [
+        "完成关卡",
+        "Levels cleared"
+      ],
+      "rule": [
+        "关卡编号前进和完成关卡数达标，各计 0.5 分",
+        "Earn 0.5 for advancing and 0.5 for meeting the level-clear target"
+      ],
+      "source": "oracle",
+      "rows": [
+        [
+          1,
+          1.0
+        ]
+      ],
+      "genre": [
+        "街机操作",
+        "Arcade"
+      ],
+      "turnBased": false,
+      "reward": null
+    },
+    "whg2": {
+      "play": [
+        "移动红色方块，趁障碍之间出现空隙时拾取黄色金币。收集到指定数量即可，无需走完整关。",
+        "Move the red square between hazards to pick up yellow coins. Collect the requested number without having to finish the level."
+      ],
+      "unit": [
+        "最多金币数",
+        "Best coin count"
+      ],
+      "rule": [
+        "最多金币数 ÷ 目标。成功还要求结束时处于指定关卡",
+        "Best coin count ÷ target. Success also requires the specified final level"
+      ],
+      "source": "oracle",
+      "rows": [
+        [
+          1,
+          1.0
+        ]
+      ],
+      "goal": 1,
+      "genre": [
+        "街机操作",
+        "Arcade"
+      ],
+      "turnBased": false,
+      "reward": null
+    },
+    "wolf3d": {
+      "play": [
+        "在走廊间移动并转动视角。看见敌人时调整朝向并射击，在被击倒前达到击杀目标。",
+        "Move through corridors and turn to face enemies. Aim and fire to reach the kill target before being taken down."
+      ],
+      "unit": [
+        "最多击杀",
+        "Best kill count"
+      ],
+      "rule": [
+        "最多击杀数 ÷ 目标",
+        "Best kills ÷ target"
+      ],
+      "source": "oracle",
+      "rows": [
+        [
+          2,
+          1.0
+        ]
+      ],
+      "goal": 2,
+      "genre": [
+        "射击 FPS",
+        "FPS"
+      ],
+      "turnBased": false,
+      "reward": null
+    },
+    "wordle": {
+      "play": [
+        "每轮提交一个单词。绿色表示字母和位置都正确，黄色表示位置有误。根据反馈缩小候选范围。",
+        "Guess one word per turn. Green letters are correctly placed and yellow letters belong elsewhere. Use the feedback to narrow the next guess."
+      ],
+      "unit": [
+        "是否猜中",
+        "Solved"
+      ],
+      "rule": [
+        "在指定轮次猜中得 1 分，否则得 0 分",
+        "Solve the specified word for 1, otherwise 0"
+      ],
+      "source": "sft",
+      "seed": "",
+      "rows": [
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "genre": [
+        "棋盘益智",
+        "Board & puzzle"
+      ],
+      "turnBased": true,
+      "reward": [
+        "最佳单行绿格数的增量 ÷ 10，猜中时另加剩余次数 ÷ 10。",
+        "Gain in best green count ÷ 10, plus unused guesses ÷ 10 when solved."
+      ]
+    }
+  }
 }

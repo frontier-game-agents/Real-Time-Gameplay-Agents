@@ -4,6 +4,49 @@ const root = new URL('./', document.currentScript.src)
 const en = document.documentElement.lang === 'en'
 const tr = (zh, english) => en ? english : zh
 const $ = s => document.querySelector(s), all = s => Array.from(document.querySelectorAll(s))
+// A stationary sky behind the article. Draw only when the viewport changes.
+function paintSky(){
+ const sky=$('#sky'),w=innerWidth,h=innerHeight,d=Math.min(2,devicePixelRatio||1)
+ if(sky.width===Math.round(w*d)&&sky.height===Math.round(h*d))return
+ sky.width=Math.round(w*d);sky.height=Math.round(h*d)
+ const c=sky.getContext('2d')
+ if(!c)return
+ c.scale(d,d)
+ let seed=43819
+ const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)
+ // Soft pools of light around the margins.
+ function cloud(x,y,rx,ry,color,angle=0){
+  c.save();c.translate(x,y);c.rotate(angle);c.scale(rx,ry)
+  const wash=c.createRadialGradient(0,0,0,0,0,1)
+  wash.addColorStop(0,color);wash.addColorStop(1,'transparent')
+  c.fillStyle=wash;c.fillRect(-1,-1,2,2);c.restore()
+ }
+ cloud(.07*w,.24*h,.59*w,.65*h,'#304c873d',-.47)
+ cloud(.87*w,.78*h,.59*w,.51*h,'#45397542',-.35)
+ cloud(.94*w,.15*h,.46*w,.33*h,'#19496938',-.61)
+ c.globalCompositeOperation='lighter'
+ for(let i=0;i<80;i++){
+  const x=rand()*w,y=h*(.75-.67*x/w+.19*Math.sin(4*x/w)+.23*(rand()-.5))
+  cloud(x,y,40+rand()*200,6+rand()*46,i%2?'#25346509':'#26549208',-.65)
+ }
+ const palette=['#b2d8ff','#84bbff','#e7eeff','#bda6f1','#d8ffe9']
+ const count=Math.max(460,Math.round(w*h/970))
+ for(let i=0;i<count;i++){
+  const x=rand()*w,y=rand()*h,mag=rand()**4,r=.23+mag*.77
+  c.globalAlpha=(.21+mag*.61)*(.5+Math.abs(x/w-.5))
+  c.fillStyle=palette[i%palette.length]
+  c.beginPath();c.arc(x,y,r,0,2*Math.PI);c.fill()
+  if(mag>.94){
+   cloud(x,y,8,8,'#679df364')
+   cloud(x,y,6,.65,'#b5d4ffac')
+   cloud(x,y,.65,6,'#b5d4ffac')
+  }
+ }
+}
+paintSky()
+let skyTimer
+window.addEventListener('resize',()=>{clearTimeout(skyTimer);skyTimer=setTimeout(paintSky,150)})
+
 const {data, times, pics, cubes, catalog, balance, prompts, captures, series} = window.gameplayData
 const asset = path => new URL(path, root).href
 const src = id => asset('media/clip-' + id + '.mp4')
@@ -29,10 +72,10 @@ function paint(){
  if(film.readyState<2)return
  const w=wall.clientWidth,h=wall.clientHeight,d=Math.min(1.5,devicePixelRatio)
  if(wall.width!=Math.round(w*d)||wall.height!=Math.round(h*d)){wall.width=Math.round(w*d);wall.height=Math.round(h*d)}
- ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,wall.width,wall.height);ctx.setTransform(d,0,0,d,w*d/2,h*d/2);ctx.rotate(-.065)
- const cw=Math.min(310,Math.max(129,w/7.9)),ch=cw*.60, gap=cw*.024
+ ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,wall.width,wall.height);ctx.setTransform(d,0,0,d,w*d/2,h*d/2);ctx.rotate(-.145)
+ const cw=Math.min(345,Math.max(150,w/4.55)),ch=cw*.60, gap=cw*.025
  for(let r=-6;r<=6;r++) for(let c=-6;c<=6;c++){
- let j=((r+6)*7+(c+8)*4+Math.floor((r+6)/3)*3)%15,x=(c-.5+(r%2)*.31)*cw,y=(r-.5)*ch
+ let j=((r+6)*5+(c+8)*4+Math.floor((r+6)/3)*3)%15,x=(c-.5+(r%2)*.31)*cw,y=(r-.5)*ch
  if(Math.abs(x)>w*.6+cw||Math.abs(y)>h*.65+ch)continue
  ctx.drawImage(film,j%5*320,Math.floor(j/5)*192,320,192,x,y,cw-gap,ch-gap)
  }}
@@ -147,11 +190,11 @@ function trace(span,call,b,end){
  $('#snapRange').textContent=show?shot[0].toFixed(2)+' – '+ms(shot[1]):''
  $('.traceBreakdown').hidden=!end
  if(!end)return
- const parts=[[tr("模型调用","Model call"),call,'#254eff'],[tr("返回至提交完成","Response to submission"),b-call,'#007c68']]
- const bars=[[0,call,'#254eff'],[call,b,'#007c68']]
+ const parts=[[tr("模型调用","Model call"),call,'#3766c1'],[tr("返回至提交完成","Response to submission"),b-call,'#2ab999']]
+ const bars=[[0,call,'#3766c1'],[call,b,'#2ab999']]
  if(show){
-   parts.push([tr("浏览器取图","Browser capture"),shot[1]-shot[0],'#7946ce'],[tr("其他处理","Other work"),span-b-shot[1]+shot[0],'#9aa9bd'])
-   bars.push([shot[0],shot[1],'#7946ce'])
+   parts.push([tr("浏览器取图","Browser capture"),shot[1]-shot[0],'#a376ea'],[tr("其他处理","Other work"),span-b-shot[1]+shot[0],'#9aa9bd'])
+   bars.push([shot[0],shot[1],'#a376ea'])
  }else parts.push([tr("提交后至下一步","Submission to next step"),span-b,'#9aa9bd'])
  $('#traceTitle').textContent=names[game]+'　#'+seq[step][3]+' → #'+seq[step+1][3]
  $('#traceTotal').textContent=tr("两次推理起点间隔　","Time between requests · ")+ms(span)
@@ -303,7 +346,7 @@ function stopClock(){clearInterval(anim);anim=null;$('#clockPlay').textContent=t
 $('#clockPlay').onclick=()=>{setActive(all('#snap button'),-1);if(anim){stopClock();return}setActive(all("#snap button"),-1);let t=0;$('#clockPlay').textContent=tr("暂停","Pause");clock(0);anim=setInterval(()=>{clock(++t);if(t>=390)stopClock()},14)}
 $('#timer').oninput=e=>{stopClock();clock(+e.target.value);setActive(all('#snap button'),-1)}
 tabs('snap',i=>{stopClock();clock([0,190,365][i])});clock(190);setActive(all('#snap button'),1)
-const colors=['#7552d8','#254eff','#db5322','#027b69','#77869d']
+const colors=['#7552d8','#3766c1','#db5322','#027b69','#77869d']
 function meter(name,arr,max){
 return '<div class="meter"><div class="caption">'+name+'</div><div class="rail">'+arr.filter(x=>x[1]).map(([title,n,c])=>'<span class="seg" style="background:'+colors[c]+';width:'+n/max*100+'%">'+(n/max>.15?Math.round(n):'')+'</span>').join('')+'</div><div class="swatches">'+arr.map(([title,n,c])=>'<span><i style="background:'+colors[c]+'"></i>'+title+' '+n+' ms</span>').join('')+'</div></div>'
 }
@@ -322,7 +365,7 @@ function budget(){
  let [name,center,c,b,min,m,desc]=configs[preset],p=+$('#pms').value
  let l=Math.max(0,min-c-p),r=Math.max(0,m-b-c-p-l),pre=c+p+l,post=r+b
  $('#predms').textContent=p+' ms'
- $('#budgetDraw').innerHTML=meter(tr("当前画面　→　+","Current frame → +")+pre+tr(" ms 提交动作　→　+"," ms submit → +")+(pre+post)+tr(" ms 取下一张图"," ms next frame"),[[tr("图像回传","Image return"),c,0],[tr("决策预算","Decision budget"),p,1],...(min?[[tr("提交前补齐","Submission delay"),l,2]]:[]),...(m?[[tr("周期余量","Cycle remainder"),r,4]]:[]),[tr("下次取样前","Before sampling"),b,3]],pre+post)
+ $('#budgetDraw').innerHTML=meter(tr("当前画面","Current frame")+' → <span class="clockEvent">+'+pre+tr(" ms 提交动作"," ms submit")+'</span> → <span class="clockEvent">+'+(pre+post)+tr(" ms 取下一张图"," ms next frame")+'</span>',[[tr("图像回传","Image return"),c,0],[tr("决策预算","Decision budget"),p,1],...(min?[[tr("提交前补齐","Submission delay"),l,2]]:[]),...(m?[[tr("周期余量","Cycle remainder"),r,4]]:[]),[tr("下次取样前","Before sampling"),b,3]],pre+post)
  $('#budgetText').innerHTML="<b>"+tr("提交后，距下一张图还有","Time from submission to the next observation is")+" "+post+tr(' ms。</b>',' ms.</b> ')+desc
 }
 $('#games').innerHTML=configs.map(x=>'<button>'+x[0]+'</button>').join('')
@@ -343,13 +386,62 @@ function cube(i){
  all('#seeds button').forEach((b,k)=>b.onclick=()=>{target=k;drawSeed()});drawSeed()
 }
 tabs('cubeModes',cube);cube(0)
+const formatScore = new Intl.NumberFormat('en-US',{minimumFractionDigits:4,maximumFractionDigits:4}).format
+function overview(){
+ const key='<div class="scoreRow key"><b>'+tr('游戏','Game')+'</b><i><small>0</small><small>0.5</small><small>1</small></i><span>SFT</span><span>PPO</span></div>'
+ $('#graph').innerHTML=key+data.map(([n,k,s,p])=>'<button class="scoreRow" title="'+tr('查看单步回放','Inspect replay')+'"><b>'+n+'</b><i class="track" style="--sft:'+s*100+'%;--ppo:'+p*100+'%"></i><span>'+formatScore(s)+'</span><span>'+formatScore(p)+'</span><em>↘</em></button>').join('')
+ all('button.scoreRow').forEach((row,i)=>row.onclick=()=>{
+   selectSlow();loadFilm(names.indexOf(data[i][0]),1)
+   $('#detail').scrollIntoView({block:'start',behavior:reduced?'instant':'smooth'})
+ })
+ $('#graphHelp').textContent=tr('按各自有效局计算均分。点击游戏名，查看该游戏的单步实录。','Means use each policy’s valid episodes. Select a game to inspect its replay.')
+}
+// Without JS the full text remains visible. Only complete items are collapsed.
+function setPreview(group,expanded){
+ const button=group.querySelector('.moreToggle')
+ group.toggleAttribute('data-closed',!expanded)
+ button.setAttribute('aria-expanded',String(expanded))
+ button.querySelector('span').textContent=expanded?'View less':'View more'
+}
+for(const group of all('.fold')){
+ const button=group.querySelector('.moreToggle')
+ button.hidden=false
+ setPreview(group,false)
+ button.addEventListener('click',()=>{
+  const opening=group.hasAttribute('data-closed')
+  const top=button.getBoundingClientRect().top
+  setPreview(group,opening)
+  if(!opening){
+   const now=button.getBoundingClientRect().top
+   if(now<72)window.scrollBy({top:now-Math.min(top,innerHeight-72),behavior:'instant'})
+  }else if(group.id==='sys'){
+   $('#systemText').scrollTop=0
+  }
+ })
+}
+function revealAnchor(){
+ const node=document.getElementById(location.hash.slice(1))
+ const group=node?.closest('.fold')
+ if(!group)return
+ setPreview(group,true)
+ requestAnimationFrame(()=>node.scrollIntoView({block:'start',behavior:'instant'}))
+}
+window.addEventListener('hashchange',revealAnchor)
+window.addEventListener('beforematch',e=>{
+ const group=e.target.closest('.fold')
+ if(group)setPreview(group,true)
+})
+revealAnchor()
+// Valid non-initial PPO steps on H20. Policy call P50/P95, observation cycle P50/P95 (ms).
+const nativeTimes=[[77.7, 84.5, 180.3, 202.8], [80.1, 87.0, 101.4, 115.7], [103.0, 171.2, 238.8, 274.8], [98.0, 103.0, 231.3, 251.3], [95.8, 158.0, 186.6, 201.4], [88.0, 94.1, 150.4, 162.9]]
 function graph(i){
- $('#graph').innerHTML=data.map(([n,k,s,p,d,l,h,req,cyc])=>{
- let a=i==2?req/300:s,b=i==2?cyc/300:p
- let dist=x=>(x+.25)*100+'%'
- return '<div class="gline"><b>'+n+' <small>· '+k+'</small></b>'+(i==1?'<div class="plot ci"><i style="left:'+dist(l)+';width:'+(h-l)*100+'%;background:'+(l>0?'#254eff':'#98a2bb')+'"></i><b style="left:'+dist(d)+'"></b></div><span class="mono">+'+d.toFixed(3)+' ['+l.toFixed(3)+', '+h.toFixed(3)+']</span>':'<div class="plot"><i style="width:'+a*100+'%"></i><i style="width:'+b*100+'%"></i></div><span class="mono">'+(i==2?req.toFixed(1)+' / '+cyc.toFixed(1)+' ms':s.toFixed(4)+' → '+p.toFixed(4))+'</span>')+'</div>'
- }).join('')
- $('#graphHelp').textContent=[tr("灰色为 SFT，蓝色为 PPO。各自在有效局内求均分，满分 1。游戏名后的数字为共同有效的配对数。","Gray shows SFT and blue shows PPO. Each mean uses valid episodes for that policy, with a maximum score of 1. Counts show seeds valid for both policies."),tr("点为 PPO 减去 SFT 的配对均差，横线为按种子重采样 20,000 次得到的 95% 区间，黑线是零。区间反映种子抽样差异，不涵盖重新训练的波动。","Dots show the paired mean of PPO minus SFT. Lines show 95% intervals from 20,000 bootstrap resamples of seeds. The black line marks zero. Intervals reflect seed variation and exclude variation across training runs."),tr("PPO 有效局的常规步骤，灰色为客户端调用 P50，蓝色为完整决策周期 P50。均以毫秒计，首步单列。两组中位数独立统计。","Gray shows median client call time and blue shows median decision cycle time in milliseconds. We compute each median separately over valid PPO runs, excluding the first step.")][i]
+ if(i===0)return overview()
+ $('#graph').innerHTML='<div class="latGrid"><div><b>'+tr('游戏','Game')+'</b><b>'+tr('模型调用','Policy call')+'</b><b>'+tr('决策周期','Full cycle')+'</b></div>'+
+ data.map(([name],k)=>{
+  const [a,b,c,d]=nativeTimes[k].map(n=>n.toFixed(1))
+  return '<div class="latRow"><b>'+name+'</b><span>'+a+' / '+b+'</span><span>'+c+' / '+d+'</span></div>'
+ }).join('')+'</div>'
+ $('#graphHelp').textContent=tr('P50 / P95，单位 ms。NVIDIA H20 上 PPO 有效局的常规步骤，首步另计。模型调用包含服务端等待，决策周期按相邻观测的时间间隔统计。','P50 / P95 in ms on NVIDIA H20, excluding first steps and invalid PPO episodes. Policy calls include server wait. A cycle spans consecutive observations.')
 }
 tabs('views',graph);graph(0)
 window.addEventListener('scroll',()=>{
@@ -384,7 +476,7 @@ function findSamples(){
 }
 tabs('promptGames',i=>{
  const row=prompts[i]
- $('#sampleHead').textContent=catalog[row.id]+tr("　·　训练集 "," · ")+row.count.toLocaleString('en-US')+tr(" 条决策"," training decisions")
+ $('#sampleHead').textContent=catalog[row.id]
  $('#framePicker').innerHTML=row.images.length>1?row.images.map((_,k)=>"<button>"+tr("图像","Frame")+" "+(k+1)+'</button>').join(''):''
  function display(k){
   const img=new Image()
@@ -395,6 +487,18 @@ tabs('promptGames',i=>{
  tabs('framePicker',display);display(0)
  $('#question').textContent=row.prompt;$('#question').scrollTop=0
  $('#systemText').textContent=row.system;$('#systemText').scrollTop=0
+ const promptBox=$('#sys')
+ const promptButton=promptBox.querySelector('.moreToggle')
+ function checkPromptSize(){
+  const text=$('#systemText')
+  promptButton.hidden=text.scrollHeight<=Number.parseFloat(getComputedStyle(text).lineHeight)*3+1
+  promptBox.classList.toggle('brief',promptButton.hidden)
+ }
+ if(!promptBox._observed){
+  new ResizeObserver(checkPromptSize).observe($('#systemText'))
+  promptBox._observed=true
+ }
+ checkPromptSize()
  $('#target').textContent=row.action
  const picsLabel=row.images.length>1?row.images.length+tr(" 张图像"," images"):tr("图像","Image")
  $('#order').textContent=row.imageFirst?picsLabel+tr(" → 文本"," → Text"):tr("文本 → ","Text → ")+picsLabel
@@ -415,9 +519,9 @@ function plot(){
  const x=i=>43+i*(width-62)/last,y=v=>ht-37-(v-min)/(max-min)*(ht-70)
  const line=s=>s.map((a,k)=>a==null?'':(k===0||s[k-1]==null?'M':'L')+x(k).toFixed(2)+' '+y(a).toFixed(2)).join(' ')
  let markup='<svg role="img" aria-label="'+chartNames[metric]+" "+tr("训练奖励曲线","reward curve")+"\" viewBox=\"0 0 "+width+' '+ht+"\"><text x=\"0\" y=\"14\">"+tr("单局奖励","Episode reward")+"</text>"
- for(let v=min;v<=max+.001;v+=inc)markup+='<path stroke="#dce3ed" d="M43 '+y(v)+'H'+(width-19)+'"/><text x="7" y="'+(y(v)+4)+'">'+v.toFixed(1)+'</text>'
+ for(let v=min;v<=max+.001;v+=inc)markup+='<path stroke="#2c415e" d="M43 '+y(v)+'H'+(width-19)+'"/><text x="7" y="'+(y(v)+4)+'">'+v.toFixed(1)+'</text>'
  for(let k of (width<490?[0,Math.round(chartLength/3),Math.round(2*chartLength/3),last]:[0,1,2,3,4,5].map(i=>i*chartLength/6).concat(last)))markup+='<text text-anchor="middle" x="'+x(k)+'" y="'+(ht-13)+'">'+k+'</text>'
- markup+='<path fill="none" stroke="#8fa6df" stroke-width="1.35" d="'+line(values)+'"/><path fill="none" stroke="#234dff" stroke-linejoin="round" stroke-width="3" d="'+line(smooth)+'"/><line id="rule" y1="29" y2="'+y(min)+'" stroke="#122053" stroke-dasharray="4 4"/><circle id="point" r="5" fill="#234dff" stroke="white" stroke-width="2"/></svg>'
+ markup+='<path fill="none" stroke="#597baf" stroke-width="1.35" d="'+line(values)+'"/><path fill="none" stroke="#77d9ff" stroke-linejoin="round" stroke-width="3" d="'+line(smooth)+'"/><line id="rule" y1="29" y2="'+y(min)+'" stroke="#b8d1f5" stroke-dasharray="4 4"/><circle id="point" r="5" fill="#77d9ff" stroke="white" stroke-width="2"/></svg>'
  $('#rewardPlot').innerHTML=markup
  $('#metricTitle').textContent=chartNames[metric]
  $('#first5').textContent=average(values.slice(0,5)).toFixed(4)
@@ -461,10 +565,160 @@ function drawBalance(){
 $('#balanceSlider').oninput=drawBalance;drawBalance()
 
 
-tabs('rewardGroups',i=>{
- all('#rewardRules tbody').forEach((group,n)=>group.hidden=i!==n)
- all('.ruleNotes p').forEach((note,n)=>note.hidden=i!==n)
+// The outer ring is the task catalog. Stages describe the protocol, not coverage claims.
+const gallery = $('#gameOrbit'), network = $('#net'), galaxy = $('.galaxy')
+const items = Object.keys(catalog).sort((a,b)=>catalog[a].localeCompare(catalog[b],'en'))
+const entry = id=>prompts.find(x=>x.id===id)
+const shotFor = id=>asset(entry(id)?.images[0] || window.gameplayData.diagnostic[id])
+let chosen=items.indexOf('flappy')
+const tiles = items.map((id,k)=>{
+ const tile=document.createElement('button')
+ const frame=document.createElement('img')
+ frame.alt=''
+ frame.src=shotFor(id)
+ tile.append(frame)
+ tile.setAttribute('aria-label',catalog[id])
+ tile.title=catalog[id]
+ tile.className='orbitTile'
+ tile.onclick=()=>pickTile(k)
+ tile.onkeydown=e=>{
+  if(!['ArrowLeft','ArrowUp','ArrowRight','ArrowDown'].includes(e.key))return
+  e.preventDefault()
+  pickTile(k+(['ArrowRight','ArrowDown'].includes(e.key)?1:-1))
+  tiles[chosen].focus({preventScroll:true})
+ }
+ gallery.append(tile)
+ return tile
 })
-setActive(all('#rewardGroups button'),0)
+function pickTile(k){
+ chosen=(k+tiles.length)%tiles.length
+ const id=items[chosen]
+ tiles.forEach((tile,i)=>{
+  tile.tabIndex=i===chosen?0:-1
+  tile.setAttribute('aria-pressed',String(i===chosen))
+ })
+ all('#net .thread').forEach((w,i)=>w.classList.toggle('bright',i===chosen))
+ $('#inspectorFrame').src=shotFor(id)
+ $('#inspectorFrame').alt=catalog[id]
+ $('#inspectorName').textContent=catalog[id]
+ $('#inspectorNumber').textContent=String(chosen+1).padStart(2,'0')+' / '+items.length
+ renderGame(id)
+}
+$('#mapPrev').onclick=()=>pickTile(chosen-1)
+$('#mapNext').onclick=()=>pickTile(chosen+1)
+const ns='http://www.w3.org/2000/svg'
+function paintAtlas(){
+ const w=galaxy.clientWidth,h=galaxy.clientHeight
+ if(!w||!h)return
+ const upright=matchMedia('(max-width:620px)').matches
+ network.replaceChildren()
+ network.setAttribute('viewBox','0 0 '+w+' '+h)
+ const svg=(name,attrs)=>{
+  const el=document.createElementNS(ns,name)
+  for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v)
+  network.append(el)
+  return el
+ }
+ const cx=w/2,cy=h/2
+ const rx=w*.455, ry=h*(upright?.464:.447)
+ const pt=t=>[cx+rx*Math.sin(t),cy-ry*Math.cos(t)]
+ const points=[pt(0)],arc=[0]
+ for(let i=1;i<=1440;i++){
+  const a=points.at(-1),b=pt(i*Math.PI/720)
+  points.push(b);arc.push(arc.at(-1)+Math.hypot(b[0]-a[0],b[1]-a[1]))
+ }
+ const spacing=arc.at(-1)/tiles.length
+ galaxy.style.setProperty('--orb',Math.min(56,spacing*.82)+'px')
+ const radius=(factor,cls)=>svg('ellipse',{cx,cy,rx:rx*factor,ry:ry*factor,class:cls})
+ radius(1,'ring');radius(.9,'innerRing');radius(.955,'innerRing')
+ const coords=el=>{
+  const r=el.getBoundingClientRect(),g=galaxy.getBoundingClientRect()
+  return {x:r.x-g.x+r.width/2,y:r.y-g.y+r.height/2,dx:r.width/2,dy:r.height/2}
+ }
+ const stages=all('.hub').map(coords),top=coords($('.taskHub'))
+ const wire=(d,cls)=>svg('path',{d,class:cls})
+ const link=(x,y,X,Y,cls='mainPipe')=>{
+  const V=Math.abs(X-x)<2
+  wire('M'+x+' '+y+'L'+X+' '+Y,cls)
+  const arrow=V?(Y>y?'l-4 -6h8Z':'l-4 6h8Z'):'l-6 -4v8Z'
+  wire('M'+X+' '+Y+arrow,'tip')
+ }
+ for(const [k,tile] of tiles.entries()){
+  const [x,y]=points[arc.findIndex(a=>a>=k*spacing)]
+  tile.style.left=x+'px';tile.style.top=y+'px'
+  const tx=top.x+(x-cx)*.12,ty=top.y
+  const curve=(x-cx)*.23
+  const a='M'+x+' '+y+' Q'+(cx+curve)+' '+(y+(cy-y)*.23)+' '+tx+' '+ty
+  wire(a,'thread'+(k===chosen?' bright':''))
+ }
+ stages.forEach((p,i)=>{
+  if(i>0&&upright)return
+  const start=top.y+top.dy, stop=p.y-p.dy-7
+  const line='M'+top.x+' '+start+' C'+top.x+' '+(start+stop)/2+' '+p.x+' '+(start+stop)/2+' '+p.x+' '+stop
+  wire(line,'branch');wire(line,'pulse')
+ })
+ for(let i=0;i<2;i++){
+  const a=stages[i],b=stages[i+1]
+  if(upright)link(a.x,a.y+a.dy+3,b.x,b.y-b.dy-3)
+  else link(a.x+a.dx+3,a.y,b.x-b.dx-4,b.y)
+ }
+ // Each clock belongs to its own runtime. The Oracle replays measured model latencies.
+ const [,rl,ev]=stages
+ const sim=coords($('.simTime')),real=coords($('.realTime'))
+ for(const [stage,clock,color] of [[rl,sim,'simWire'],[ev,real,'nativeWire']]){
+  const end=clock.y-clock.dy
+  const y=stage.y+stage.dy+7
+  const elbow=(y+end)/2
+  const path=upright && stage===rl
+    ? 'M'+(stage.x-stage.dx-3)+' '+stage.y+' H'+w*.185+' V'+(end-10)+' H'+clock.x+' V'+end
+    : 'M'+stage.x+' '+y+' C'+stage.x+' '+elbow+' '+clock.x+' '+elbow+' '+clock.x+' '+end
+  wire(path,color);wire(path,color+' traceGlow')
+  svg('circle',{cx:clock.x,cy:end,r:2.5,class:color+' anchor'})
+ }
+}
+// Show the recorded episode and its task score in the existing inspector.
+const guide = window.gameplayData.profiles
+const local = pair=>pair[en?1:0]
+function renderGame(id){
+ const p=guide[id], paired=p.source==='paired'
+ $('#genre').textContent=local(p.genre)
+ $('#impact').textContent=p.turnBased?tr('弱','Low'):tr('强','High')
+ $('#impact').classList.toggle('low',p.turnBased)
+ $('#playBrief').textContent=local(p.play)
+ $('#formulaTrain').textContent=p.reward?local(p.reward):tr('该任务的奖励规则待补充。','Reward details pending.')
+ $('#formulaTrain').classList.toggle('pending',!p.reward)
+ const title=paired?tr('同种子实录','Matched runs')+' · Seed '+p.seed:
+  p.source==='oracle'?tr('Oracle 示范局','Oracle demonstration'):
+  p.source==='sft'?tr('SFT 原生评测 · 与截图不同局','SFT evaluation · Separate from image'):
+  tr('仅展示规则 · 暂无有效局','Scoring rule · No verified score')
+ $('#sourceLabel').textContent=title+(p.event?' · '+local(p.event):'')
+ const grid=$('#rawGrid')
+ grid.replaceChildren()
+ function line(labels,score){
+  const row=document.createElement('div')
+  for(const label of labels){
+   const cell=document.createElement('span')
+   cell.textContent=label
+   row.append(cell)
+  }
+  if(score!=null){
+   row.className='scoreValue'
+   row.style.setProperty('--score',100*score+'%')
+  }
+  grid.append(row)
+ }
+ if(p.rows){
+  line([tr('策略','Policy'),local(p.unit),tr('归一化任务分','Task score')])
+  p.rows.forEach(([raw,score],i)=>{
+   const name=paired?['SFT','PPO'][i]:p.source==='oracle'?'Oracle':'SFT'
+   line([name,typeof raw==='number'?raw.toLocaleString('en-US',{maximumFractionDigits:4}):raw,formatScore(score)],score)
+  })
+ }
+ $('#formulaNative').textContent=local(p.rule)+(p.goal!=null&&!paired?tr(' · 目标 ',' · Target ')+p.goal:'')
+}
+
+pickTile(chosen)
+new ResizeObserver(paintAtlas).observe(galaxy)
+document.fonts.ready.then(paintAtlas)
 
 })()
